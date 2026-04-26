@@ -1,860 +1,564 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#0d0d1f" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#0f0520"/>
 <title>CALVIN-TRON</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
 <style>
 :root {
-  --bg:        #0d0d1f;
-  --bg-elev:   #13132e;
-  --bg-elev-2: #1a1a3a;
-  --border:    #2a2a5a;
-  --border-hi: #3d3d7a;
-  --text:      #f0f0ff;
-  --text-muted:#8888bb;
-  --text-dim:  #4a4a7a;
-  --blue:      #00d4ff;
-  --yellow:    #ffd60a;
-  --green:     #00ff88;
-  --red:       #ff4466;
-  --purple:    #b44fff;
-  --radius:    16px;
-  --radius-s:  10px;
-  --display:   'Orbitron', sans-serif;
-  --body:      'Nunito', sans-serif;
-  --mono:      'Share Tech Mono', monospace;
+  --bg:#0f0520; --bg2:#1a0a35; --bg3:#241048; --card:#1e0d3d;
+  --border:#3d2070; --border2:#6030b0;
+  --text:#f0eaff; --muted:#9a80cc; --dim:#5a4080;
+  --cyan:#00f0ff; --yellow:#ffe600; --green:#00ff88;
+  --orange:#ff8c00; --purple:#bf5fff;
+  --r:16px; --rs:10px;
 }
-
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; }
-body { min-height: 100vh; min-height: 100dvh; overscroll-behavior-y: contain; padding-bottom: env(safe-area-inset-bottom); }
-
-/* energy grid background */
-body::before {
-  content: '';
-  position: fixed; inset: 0; z-index: 0;
-  background-image:
-    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
-}
-
-.app { max-width: 640px; margin: 0 auto; padding: 0 16px 120px; position: relative; z-index: 1; }
-
-/* ---------- header ---------- */
-header.top {
-  position: sticky; top: 0; z-index: 40;
-  background: linear-gradient(180deg, var(--bg) 60%, rgba(13,13,31,0.9) 100%);
-  padding: 18px 0 12px;
-  margin: 0 -16px; padding-left: 16px; padding-right: 16px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.brand {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: 20px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1;
-  background: linear-gradient(90deg, var(--blue), var(--yellow));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.brand-sub { font-size: 10px; color: var(--text-muted); font-family: var(--mono); letter-spacing: 0.1em; margin-top: 2px; }
-.level-badge {
-  background: linear-gradient(135deg, var(--blue), var(--purple));
-  color: #fff;
-  font-family: var(--display);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 6px 12px;
-  border-radius: 20px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  box-shadow: 0 0 16px rgba(0,212,255,0.3);
-}
-.status-bar {
-  display: flex; align-items: center; gap: 8px; margin-top: 10px;
-  font-family: var(--mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em;
-}
-.status-bar .sep { color: var(--text-dim); }
-.status-bar .hi { color: var(--blue); }
-
-/* power bar */
-.power-track {
-  margin-top: 10px; height: 6px; background: var(--bg-elev-2); border-radius: 3px; overflow: hidden;
-  border: 1px solid var(--border);
-}
-.power-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--blue), var(--yellow), var(--green));
-  border-radius: 3px;
-  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 0 8px rgba(0,212,255,0.5);
-}
-.power-label { font-family: var(--mono); font-size: 10px; color: var(--text-muted); margin-top: 4px; text-align: right; letter-spacing: 0.04em; }
-
-/* ---------- tabs ---------- */
-nav.tabs {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 4px; margin: 14px 0 20px;
-}
-nav.tabs button {
-  appearance: none; border: 0; background: transparent; color: var(--text-muted);
-  padding: 10px 4px; font-family: var(--body); font-weight: 700; font-size: 12px; letter-spacing: 0.04em;
-  border-radius: var(--radius-s); cursor: pointer; transition: all 0.2s ease; text-transform: uppercase;
-}
-nav.tabs button.active {
-  background: linear-gradient(135deg, var(--bg-elev-2), rgba(0,212,255,0.1));
-  color: var(--blue);
-  border: 1px solid rgba(0,212,255,0.3);
-  box-shadow: 0 0 12px rgba(0,212,255,0.15);
-}
-
-/* ---------- session cards ---------- */
-.day-header { margin: 18px 0 12px; }
-.day-header .dow {
-  font-family: var(--display); font-weight: 900; font-size: 28px;
-  letter-spacing: 0.06em; text-transform: uppercase; line-height: 1;
-  color: var(--text);
-}
-.day-header .date { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-
-.phase-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 12px; border-radius: 20px;
-  background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3);
-  font-family: var(--mono); font-size: 10px; color: var(--blue);
-  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px;
-}
-.phase-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
-
-.session {
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 16px; margin-bottom: 12px;
-  position: relative; overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.session::before {
-  content:''; position:absolute; left:0; top:0; bottom:0; width:4px; border-radius: 4px 0 0 4px;
-}
-.session.strength::before { background: linear-gradient(180deg, var(--blue), var(--purple)); }
-.session.treadmill::before { background: linear-gradient(180deg, var(--green), var(--blue)); }
-.session.jumprope::before { background: linear-gradient(180deg, var(--yellow), var(--green)); }
-.session.rest::before { background: var(--border-hi); }
-
-.session .label {
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-  margin-bottom: 4px;
-}
-.session.strength .label { color: var(--blue); }
-.session.treadmill .label { color: var(--green); }
-.session.jumprope .label { color: var(--yellow); }
-.session.rest .label { color: var(--text-muted); }
-
-.session .title {
-  font-family: var(--display); font-weight: 700; font-size: 18px;
-  letter-spacing: 0.04em; text-transform: uppercase; margin: 2px 0;
-}
-.session .meta { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-top: 4px; }
-
-.session button.open {
-  margin-top: 12px; appearance: none;
-  background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(180,79,255,0.1));
-  border: 1px solid rgba(0,212,255,0.4);
-  color: var(--blue); padding: 8px 14px;
-  border-radius: var(--radius-s); font-family: var(--body); font-weight: 700; font-size: 12px;
-  letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
-  transition: all 0.2s;
-}
-.session button.open:active { background: rgba(0,212,255,0.2); }
-
-.session .check {
-  display: flex; align-items: center; gap: 10px;
-  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
-}
-.session .check label { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
-.session .check input { width: 18px; height: 18px; accent-color: var(--blue); cursor: pointer; }
-.session.done { opacity: 0.5; }
-.session.done .title { text-decoration: line-through; text-decoration-color: var(--text-dim); }
-
-/* ---------- modal ---------- */
-.modal-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100;
-  display: none; align-items: flex-end; justify-content: center;
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-.modal-overlay.open { display: flex; }
-.modal {
-  background: var(--bg-elev); width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto;
-  border-radius: 24px 24px 0 0; border: 1px solid var(--border);
-  border-bottom: none; padding: 20px 20px 50px;
-  animation: slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
-}
-@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
-.modal-head { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; gap: 10px; }
-.modal-head h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
-.modal-head .sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; font-family: var(--mono); }
-.modal-head button.close {
-  appearance: none; border: 1px solid var(--border-hi); background: var(--bg-elev-2); color: var(--text);
-  width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px; flex-shrink: 0;
-  font-family: var(--body); font-weight: 700;
-}
-
-/* move cards */
-.move-card {
-  background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 14px; margin-bottom: 10px;
-}
-.move-card .move-row { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
-.move-card .ord {
-  font-family: var(--display); font-size: 11px; font-weight: 700; color: var(--yellow);
-  letter-spacing: 0.08em; flex-shrink: 0; padding-top: 2px;
-}
-.move-card .name { font-weight: 800; font-size: 14px; line-height: 1.2; flex: 1; }
-.move-card .sets { font-family: var(--mono); font-size: 13px; color: var(--blue); text-align: right; white-space: nowrap; }
-.move-card .note { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
-.move-card .mod-ladder {
-  margin-top: 10px; padding: 8px 10px;
-  background: rgba(255,214,10,0.07); border: 1px solid rgba(255,214,10,0.2); border-radius: 8px;
-}
-.move-card .mod-label { font-family: var(--mono); font-size: 9px; color: var(--yellow); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 5px; }
-.move-card .mod-step { font-size: 11px; color: var(--text-muted); padding: 2px 0; display: flex; gap: 8px; align-items: baseline; }
-.move-card .mod-step .step-num { font-family: var(--mono); color: var(--yellow); font-size: 10px; flex-shrink: 0; }
-.move-card .mod-step.active-mod { color: var(--text); font-weight: 700; }
-.move-card .mod-step.active-mod .step-num { color: var(--green); }
-
-/* treadmill card */
-.tread-block {
-  background: linear-gradient(135deg, rgba(0,255,136,0.07), rgba(0,212,255,0.05));
-  border: 1px solid rgba(0,255,136,0.2); border-radius: var(--radius-s);
-  padding: 14px; margin-bottom: 10px;
-}
-.tread-block .tread-label { font-family: var(--mono); font-size: 10px; color: var(--green); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
-.tread-block .tread-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid rgba(0,255,136,0.1); }
-.tread-block .tread-row:last-child { border-bottom: none; }
-.tread-block .tread-name { font-weight: 700; font-size: 13px; }
-.tread-block .tread-val { font-family: var(--mono); font-size: 12px; color: var(--blue); }
-
-/* info box */
-.info-box {
-  background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.2);
-  border-radius: var(--radius-s); padding: 12px 14px; margin-bottom: 12px;
-  font-size: 12px; color: var(--text-muted); line-height: 1.6;
-}
-.info-box strong { color: var(--blue); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; }
-
-/* ---------- week view ---------- */
-.week-nav {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;
-}
-.week-nav button {
-  appearance: none; background: var(--bg-elev); border: 1px solid var(--border);
-  color: var(--text); padding: 8px 14px; border-radius: var(--radius-s);
-  font-family: var(--body); font-weight: 700; font-size: 12px; text-transform: uppercase; cursor: pointer;
-}
-.week-nav button:disabled { opacity: 0.3; cursor: not-allowed; }
-.week-nav .wlabel { font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: var(--blue); text-transform: uppercase; }
-
-.week-card {
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 14px; margin-bottom: 8px;
-  display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center;
-  transition: transform 0.1s;
-}
-.week-card:active { transform: scale(0.98); }
-.week-card.today { border-color: rgba(0,212,255,0.5); background: linear-gradient(135deg, var(--bg-elev), rgba(0,212,255,0.08)); }
-.week-card .dow-box { text-align: center; }
-.week-card .dow-box .dname { font-family: var(--display); font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.06em; }
-.week-card .dow-box .dnum { font-family: var(--display); font-size: 22px; font-weight: 900; color: var(--text); line-height: 1.1; }
-.week-card.today .dow-box .dname,
-.week-card.today .dow-box .dnum { color: var(--blue); }
-.week-card .content .ctitle { font-family: var(--body); font-weight: 800; font-size: 14px; }
-.week-card .content .csub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-
-/* ---------- plan view ---------- */
-.phase-card {
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
-  margin-bottom: 14px; overflow: hidden;
-}
-.phase-card-head {
-  padding: 16px; cursor: pointer;
-  display: flex; align-items: center; gap: 14px;
-}
-.phase-card-head .pnum {
-  font-family: var(--display); font-weight: 900; font-size: 36px;
-  color: var(--bg-elev-2); line-height: 1; flex-shrink: 0; width: 40px;
-}
-.phase-card.current .phase-card-head .pnum { color: var(--blue); text-shadow: 0 0 20px rgba(0,212,255,0.5); }
-.phase-card-head .pinfo .pname { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
-.phase-card-head .pinfo .prange { font-family: var(--mono); font-size: 10px; color: var(--text-muted); margin-top: 3px; }
-.phase-card-head .pchev { margin-left: auto; color: var(--text-dim); font-size: 20px; transition: transform 0.2s; }
-.phase-card.open .pchev { transform: rotate(90deg); }
-.phase-card-body { display: none; padding: 0 16px 16px; }
-.phase-card.open .phase-card-body { display: block; }
-.phase-intro-box {
-  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 10px 12px; font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px;
-}
-
-/* ---------- milestones ---------- */
-.milestone {
-  background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 14px; margin-bottom: 10px;
-  display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center;
-}
-.milestone .icon { font-size: 24px; text-align: center; }
-.milestone .mname { font-weight: 800; font-size: 14px; }
-.milestone .mdesc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-.milestone .mstatus {
-  font-family: var(--mono); font-size: 10px; padding: 4px 8px; border-radius: 6px;
-  text-align: center; white-space: nowrap;
-}
-.milestone .mstatus.locked { background: var(--bg); color: var(--text-dim); border: 1px solid var(--border); }
-.milestone .mstatus.unlocked { background: rgba(0,255,136,0.1); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
-
-@media (max-width: 380px) {
-  .brand { font-size: 17px; }
-  .session .title { font-size: 16px; }
-  .modal-head h2 { font-size: 17px; }
-}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Nunito",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;overscroll-behavior-y:contain;padding-bottom:calc(env(safe-area-inset-bottom) + 80px)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 30%,rgba(100,0,200,.2) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 70%,rgba(0,200,255,.14) 0%,transparent 50%),
+    radial-gradient(1px 1px at 15% 20%,rgba(255,255,255,.8) 0%,transparent 100%),
+    radial-gradient(1px 1px at 42% 8%,rgba(255,255,255,.6) 0%,transparent 100%),
+    radial-gradient(2px 2px at 75% 82%,rgba(255,255,255,.4) 0%,transparent 100%);}
+.app{max-width:640px;margin:0 auto;padding:0 14px 20px;position:relative;z-index:1}
+header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,var(--bg) 70%,rgba(15,5,32,.9) 100%);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:16px 14px 10px;margin:0 -14px;border-bottom:2px solid var(--border);}
+.brand-wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-family:"Bangers",cursive;font-size:34px;letter-spacing:.07em;line-height:1;
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--yellow));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 14px rgba(0,240,255,.45));}
+.phase-badge{font-family:"Bangers",cursive;font-size:13px;letter-spacing:.1em;padding:6px 14px;
+  border-radius:20px;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#fff;
+  white-space:nowrap;box-shadow:0 0 20px rgba(191,95,255,.55);
+  animation:glow 2.5s ease-in-out infinite alternate;}
+@keyframes glow{from{box-shadow:0 0 10px rgba(191,95,255,.4)}to{box-shadow:0 0 28px rgba(0,240,255,.65)}}
+.status-row{display:flex;align-items:center;gap:8px;margin-top:8px;
+  font-family:"Share Tech Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;}
+.status-row .hi{color:var(--cyan)}.status-row .sep{color:var(--dim)}
+.power-wrap{margin-top:8px}
+.power-track{height:10px;background:var(--bg3);border-radius:5px;overflow:hidden;border:1px solid var(--border)}
+.power-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--yellow));
+  transition:width 1s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 12px rgba(0,240,255,.6);}
+.power-labels{display:flex;justify-content:space-between;margin-top:3px;
+  font-family:"Share Tech Mono",monospace;font-size:10px;color:var(--muted);letter-spacing:.06em;}
+nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 18px}
+nav.tabs button{appearance:none;border:2px solid var(--border);background:var(--card);color:var(--muted);
+  padding:11px 4px;border-radius:var(--rs);cursor:pointer;font-family:"Bangers",cursive;
+  font-size:15px;letter-spacing:.07em;text-transform:uppercase;transition:all .2s;}
+nav.tabs button.active{background:linear-gradient(135deg,var(--bg3),rgba(0,240,255,.14));
+  color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 18px rgba(0,240,255,.28);}
+.day-header{margin:16px 0 10px}
+.day-header .dow{font-family:"Bangers",cursive;font-size:38px;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.day-header .date{font-family:"Share Tech Mono",monospace;font-size:12px;color:var(--muted);margin-top:4px}
+.phase-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:20px;margin-bottom:14px;
+  background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.26);
+  font-family:"Share Tech Mono",monospace;font-size:10px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;}
+.phase-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.session{background:var(--card);border:2px solid var(--border);border-radius:var(--r);
+  padding:16px;margin-bottom:12px;position:relative;overflow:hidden;transition:border-color .2s;}
+.session::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:5px 0 0 5px}
+.session.strength::before{background:linear-gradient(180deg,var(--cyan),var(--purple))}
+.session.treadmill::before{background:linear-gradient(180deg,var(--green),var(--cyan))}
+.session.jumprope::before{background:linear-gradient(180deg,var(--yellow),var(--orange))}
+.session.rest::before{background:var(--dim)}
+.slabel{font-family:"Share Tech Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.session.strength .slabel{color:var(--cyan)}.session.treadmill .slabel{color:var(--green)}
+.session.jumprope .slabel{color:var(--yellow)}.session.rest .slabel{color:var(--muted)}
+.stitle{font-family:"Bangers",cursive;font-size:26px;letter-spacing:.04em;text-transform:uppercase;margin:2px 0 4px;line-height:1.1}
+.smeta{font-size:13px;color:var(--muted);line-height:1.5}
+.btn-view{margin-top:12px;appearance:none;cursor:pointer;width:100%;
+  background:linear-gradient(135deg,rgba(0,240,255,.1),rgba(191,95,255,.12));
+  border:2px solid rgba(0,240,255,.55);color:var(--cyan);padding:12px 16px;border-radius:var(--rs);
+  font-family:"Bangers",cursive;font-size:20px;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;}
+.btn-view:active{background:rgba(0,240,255,.22);transform:scale(.98)}
+.check-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.check-row label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:800;color:var(--muted)}
+.check-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.session.done{opacity:.5}.session.done .stitle{text-decoration:line-through;text-decoration-color:var(--dim)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;
+  display:none;align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);width:100%;max-width:640px;max-height:90vh;overflow-y:auto;
+  border-radius:24px 24px 0 0;border:2px solid var(--border2);border-bottom:none;
+  padding:20px 18px 50px;animation:slideUp .3s cubic-bezier(.34,1.56,.64,1);}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:14px;gap:10px}
+.mh2{font-family:"Bangers",cursive;font-size:28px;letter-spacing:.06em;text-transform:uppercase;margin:0;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.msub{font-size:12px;color:var(--muted);margin-top:3px;font-family:"Share Tech Mono",monospace}
+.btn-close{appearance:none;border:2px solid var(--border2);background:var(--bg3);color:var(--text);
+  width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:20px;font-weight:900;
+  flex-shrink:0;line-height:38px;text-align:center;}
+.info-box{background:rgba(0,240,255,.07);border:1px solid rgba(0,240,255,.22);
+  border-radius:var(--rs);padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--text);line-height:1.65;font-weight:700}
+.ib-label{font-family:"Share Tech Mono",monospace;font-size:10px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.move-card{background:var(--bg3);border:2px solid var(--border);border-radius:var(--rs);padding:14px;margin-bottom:10px}
+.move-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.move-ord{font-family:"Bangers",cursive;font-size:18px;color:var(--yellow);
+  background:rgba(255,230,0,.1);border:1px solid rgba(255,230,0,.3);padding:3px 10px;border-radius:6px;flex-shrink:0;letter-spacing:.05em}
+.move-name{font-weight:900;font-size:16px;line-height:1.2;flex:1}
+.move-sets{font-family:"Share Tech Mono",monospace;font-size:14px;color:var(--cyan);text-align:right;white-space:nowrap;font-weight:700}
+.move-note{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.mod-box{border-radius:8px;overflow:hidden;border:1px solid rgba(255,230,0,.22)}
+.mod-box-head{background:rgba(255,230,0,.1);padding:6px 10px;font-family:"Share Tech Mono",monospace;font-size:9px;
+  color:var(--yellow);letter-spacing:.12em;text-transform:uppercase}
+.mod-step{display:flex;align-items:baseline;gap:8px;padding:8px 10px;font-size:12px;color:var(--dim);border-top:1px solid rgba(255,255,255,.04)}
+.mod-step.here{color:var(--text);background:rgba(0,255,136,.07)}
+.mstepnum{font-family:"Share Tech Mono",monospace;font-size:10px;color:var(--dim);flex-shrink:0;width:18px}
+.mod-step.here .mstepnum{color:var(--green)}
+.msteplab{flex:1}.mod-step.here .msteplab{font-weight:900}
+.here-badge{font-family:"Share Tech Mono",monospace;font-size:9px;color:var(--green);
+  background:rgba(0,255,136,.15);border:1px solid rgba(0,255,136,.3);padding:2px 6px;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.curr-desc{margin-top:10px;padding:10px;background:rgba(0,240,255,.07);border-radius:8px;
+  font-size:12px;color:var(--text);font-weight:700;line-height:1.55;border-left:3px solid var(--cyan)}
+.tread-block{border-radius:var(--rs);padding:14px;margin-bottom:10px;border:1px solid}
+.tread-block.walk{background:rgba(0,255,136,.06);border-color:rgba(0,255,136,.26)}
+.tread-block.run{background:rgba(0,240,255,.06);border-color:rgba(0,240,255,.26)}
+.tread-block.rope{background:rgba(255,230,0,.06);border-color:rgba(255,230,0,.26)}
+.tread-label{font-family:"Share Tech Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.tread-block.walk .tread-label{color:var(--green)}.tread-block.run .tread-label{color:var(--cyan)}.tread-block.rope .tread-label{color:var(--yellow)}
+.tread-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.tread-row:last-child{border-bottom:none}
+.tname{font-weight:800;font-size:13px}.tval{font-family:"Share Tech Mono",monospace;font-size:13px;color:var(--cyan)}
+.week-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.week-nav button{appearance:none;background:var(--card);border:2px solid var(--border);color:var(--text);
+  padding:8px 18px;border-radius:var(--rs);font-family:"Bangers",cursive;font-size:17px;letter-spacing:.06em;cursor:pointer}
+.week-nav button:disabled{opacity:.3;cursor:not-allowed}
+.wlabel{font-family:"Bangers",cursive;font-size:22px;color:var(--cyan);text-transform:uppercase}
+.week-card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);
+  padding:14px;margin-bottom:8px;cursor:pointer;
+  display:grid;grid-template-columns:58px 1fr 24px;gap:12px;align-items:center;transition:border-color .2s;}
+.week-card.today{border-color:var(--cyan);background:linear-gradient(135deg,var(--card),rgba(0,240,255,.09))}
+.dbox{text-align:center}
+.dname{font-family:"Bangers",cursive;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.dnum{font-family:"Bangers",cursive;font-size:28px;color:var(--text);line-height:1.1}
+.week-card.today .dname,.week-card.today .dnum{color:var(--cyan)}
+.ctitle{font-weight:900;font-size:15px}.csub{font-size:11px;color:var(--muted);margin-top:2px}
+.chev{color:var(--dim);font-size:22px;text-align:right;font-weight:900}
+.phase-card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.phase-head{padding:16px;cursor:pointer;display:flex;align-items:center;gap:14px}
+.phase-num{font-family:"Bangers",cursive;font-size:46px;color:var(--bg3);line-height:1;flex-shrink:0;width:48px}
+.phase-card.current .phase-num{color:var(--purple);filter:drop-shadow(0 0 14px rgba(191,95,255,.7))}
+.phase-name{font-family:"Bangers",cursive;font-size:20px;letter-spacing:.05em;text-transform:uppercase}
+.phase-range{font-family:"Share Tech Mono",monospace;font-size:10px;color:var(--muted);margin-top:3px}
+.phase-chev{margin-left:auto;color:var(--dim);font-size:24px;font-weight:900;transition:transform .25s}
+.phase-card.open .phase-chev{transform:rotate(90deg)}
+.phase-body{display:none;padding:0 16px 16px}.phase-card.open .phase-body{display:block}
+.phase-intro{background:var(--bg);border:1px solid var(--border);border-radius:var(--rs);padding:12px;font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.phase-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--border);font-size:13px}
+.phase-row:first-of-type{border-top:none}
+.pr-name{font-weight:800}.pr-val{font-family:"Share Tech Mono",monospace;font-size:12px;color:var(--cyan)}
+.pr-mod{font-size:11px;color:var(--dim);padding:0 0 8px 10px}
+.goals-intro{background:rgba(0,240,255,.07);border:1px solid rgba(0,240,255,.22);
+  border-radius:var(--rs);padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--text);line-height:1.6;font-weight:700}
+.milestone{background:var(--card);border:2px solid var(--border);border-radius:var(--r);
+  padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center}
+.milestone.achieved{border-color:rgba(0,255,136,.45)}
+.micon{font-family:"Bangers",cursive;font-size:12px;color:var(--cyan);text-align:center;font-weight:700;
+  background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.22);border-radius:8px;padding:8px 4px;line-height:1.2;letter-spacing:.04em}
+.mname{font-weight:900;font-size:15px}.mdesc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.mstatus{font-family:"Share Tech Mono",monospace;font-size:10px;padding:5px 9px;border-radius:8px;text-align:center;white-space:nowrap}
+.mstatus.locked{background:var(--bg3);color:var(--dim);border:1px solid var(--border)}
+.mstatus.unlocked{background:rgba(0,255,136,.13);color:var(--green);border:1px solid rgba(0,255,136,.36);font-weight:700}
+@keyframes confettiDrop{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(130px) rotate(720deg);opacity:0}}
+.cp{position:fixed;top:30%;pointer-events:none;width:9px;height:9px;border-radius:2px;z-index:200;animation:confettiDrop 1s ease-in forwards}
 </style>
 </head>
 <body>
 <div class="app">
-
-  <header class="top">
-    <div class="brand-row">
-      <div>
-        <div class="brand">CALVIN-TRON</div>
-        <div class="brand-sub">General Physical Preparedness · Age 9–11</div>
-      </div>
-      <div class="level-badge" id="levelBadge">Phase 1</div>
+  <header>
+    <div class="brand-wrap">
+      <div class="brand">CALVIN-TRON</div>
+      <div class="phase-badge" id="levelBadge">Phase 1</div>
     </div>
-    <div class="status-bar">
-      <span class="hi" id="weekBadge">Wk 1/104</span>
-      <span class="sep">·</span>
+    <div class="status-row">
+      <span class="hi" id="wkBadge">Week 1/104</span>
+      <span class="sep">&#183;</span>
       <span id="dayBadge">Day 1/728</span>
-      <span class="sep">·</span>
+      <span class="sep">&#183;</span>
       <span id="phaseName">Learn the Moves</span>
     </div>
-    <div class="power-track"><div class="power-fill" id="powerFill" style="width:0%"></div></div>
-    <div class="power-label" id="powerLabel">POWER: 0%</div>
+    <div class="power-wrap">
+      <div class="power-track"><div class="power-fill" id="powerFill" style="width:0%"></div></div>
+      <div class="power-labels"><span>&#9889; POWER LEVEL</span><span id="powerPct">0%</span></div>
+    </div>
   </header>
-
   <nav class="tabs">
     <button data-view="today" class="active">Today</button>
     <button data-view="week">Week</button>
     <button data-view="plan">Plan</button>
     <button data-view="goals">Goals</button>
   </nav>
-
   <main id="view"></main>
 </div>
-
 <div class="modal-overlay" id="modal">
   <div class="modal" id="modalContent"></div>
 </div>
-
 <script>
-/* ============================================================
-   PROGRAM DATA
-   ============================================================ */
-const PROGRAM_START = new Date('2026-04-27T00:00:00');
-const TOTAL_WEEKS   = 104;
-const TOTAL_DAYS    = 728;
+/* ACTION REGISTRY - every button uses go('key') so no function serialization */
+var _acts={},_ai=0;
+function reg(fn){var k="a"+(_ai++);_acts[k]=fn;return k;}
+window.go=function(k){if(_acts[k])_acts[k]();};
+window.closeModal=function(){document.getElementById("modal").classList.remove("open");};
 
-const PHASES = [
-  { id:1, name:'Learn the Moves', weeks:[1,13],   dates:'Apr 27 – Jul 26, 2026',  age:'Age 9',
-    intro:'Brand new to training. Every session is about learning how the movements feel. Modifications are totally expected — use them every rep. The goal right now is just showing up and having fun.',
-    pullMod:1, squatMod:1, pushMod:1, burpeeMod:1, crunchMod:1 },
-  { id:2, name:'Build',           weeks:[14,26],  dates:'Jul 27 – Oct 25, 2026',  age:'Age 9–10',
-    intro:'The movements are starting to feel familiar. Reps climb, rest times stay generous. Start testing the next level of each modification — you might surprise yourself.',
-    pullMod:2, squatMod:2, pushMod:2, burpeeMod:2, crunchMod:2 },
-  { id:3, name:'Level Up',        weeks:[27,39],  dates:'Oct 26, 2026 – Jan 24, 2027', age:'Age 10',
-    intro:'Six months in. Modifications are mostly gone. Full movements are the target. Running days increase on the treadmill. Calvin is an athlete now.',
-    pullMod:3, squatMod:3, pushMod:3, burpeeMod:3, crunchMod:3 },
-  { id:4, name:'Athletic Foundation', weeks:[40,52], dates:'Jan 25 – Apr 25, 2027', age:'Age 10',
-    intro:'Year 1 complete. Every foundational movement is locked in. Reps and sets climb. First real pull-up attempts this phase. Big milestone.',
-    pullMod:3, squatMod:3, pushMod:3, burpeeMod:4, crunchMod:3 },
-  { id:5, name:'Intermediate',    weeks:[53,65],  dates:'Apr 26 – Jul 25, 2027',  age:'Age 10–11',
-    intro:'Year 2 begins. Harder variations introduced — wide and narrow push-up, single-leg squat holds. Running gets longer. Calvin-Tron is getting real.',
-    pullMod:4, squatMod:4, pushMod:4, burpeeMod:4, crunchMod:4 },
-  { id:6, name:'Strength Development', weeks:[66,78], dates:'Jul 26 – Oct 24, 2027', age:'Age 11',
-    intro:'Volume peaks. Full pull-ups are the goal every session. 20-minute continuous runs on the treadmill. Push-up variations keep it challenging.',
-    pullMod:4, squatMod:4, pushMod:5, burpeeMod:5, crunchMod:4 },
-  { id:7, name:'Advanced Bodyweight', weeks:[79,91], dates:'Oct 25, 2027 – Jan 23, 2028', age:'Age 11',
-    intro:'Advanced variations across the board. Push-up variations, longer holds, faster runs. Calvin is closing in on a serious fitness level for any age.',
-    pullMod:5, squatMod:5, pushMod:5, burpeeMod:5, crunchMod:5 },
-  { id:8, name:'Peak GPP',        weeks:[92,104], dates:'Jan 24 – Apr 23, 2028',  age:'Age 11',
-    intro:'Final phase. Peak volume, full movements, maximum effort. 2-year mark. Calvin-Tron is fully online.',
-    pullMod:5, squatMod:5, pushMod:5, burpeeMod:5, crunchMod:5 },
+var START=new Date("2026-04-27T00:00:00"),WEEKS=104,DAYS=728;
+
+var PHASES=[
+  {id:1,name:"Learn the Moves",w:[1,13],dates:"Apr 27 - Jul 26, 2026",age:"Age 9",
+   intro:"Everything is brand new and that is awesome! Use the modifications every single time. The goal right now is just showing up and learning how each movement feels. Have fun!",
+   pm:[1,1,1,1,1]},
+  {id:2,name:"Build",w:[14,26],dates:"Jul 27 - Oct 25, 2026",age:"Age 9-10",
+   intro:"The moves are starting to feel familiar. Reps go up. Try the next level on each modification - you might be stronger than you think!",
+   pm:[2,2,2,2,2]},
+  {id:3,name:"Level Up",w:[27,39],dates:"Oct 26, 2026 - Jan 24, 2027",age:"Age 10",
+   intro:"Six months of training! Modifications are mostly gone - time for the real movements. Running days increase on the treadmill. Calvin-Tron is becoming an athlete!",
+   pm:[3,3,3,3,3]},
+  {id:4,name:"Athletic Foundation",w:[40,52],dates:"Jan 25 - Apr 25, 2027",age:"Age 10",
+   intro:"Year 1 complete! Every movement is locked in. Sets and reps climb. First real pull-up attempts happening now. This is a HUGE milestone!",
+   pm:[3,3,3,4,3]},
+  {id:5,name:"Intermediate",w:[53,65],dates:"Apr 26 - Jul 25, 2027",age:"Age 10-11",
+   intro:"Year 2 begins! Harder variations, longer runs, bigger numbers. The gap between where you started and where you are now is unreal.",
+   pm:[4,4,4,4,4]},
+  {id:6,name:"Strength Development",w:[66,78],dates:"Jul 26 - Oct 24, 2027",age:"Age 11",
+   intro:"Full pull-ups are the target every session. 20-minute runs. Volume peaks. You are genuinely strong now and it shows!",
+   pm:[4,4,4,5,4]},
+  {id:7,name:"Advanced Bodyweight",w:[79,91],dates:"Oct 25, 2027 - Jan 23, 2028",age:"Age 11",
+   intro:"Advanced variations across the board. Push-up variations, longer holds, faster runs. Almost nobody your age can do what you are doing.",
+   pm:[5,5,5,5,5]},
+  {id:8,name:"Peak GPP",w:[92,104],dates:"Jan 24 - Apr 23, 2028",age:"Age 11",
+   intro:"FINAL PHASE. Two years. Peak volume. Maximum effort. Calvin-Tron is FULLY ONLINE. Time to finish strong!",
+   pm:[5,5,5,5,5]},
 ];
 
-/* ============================================================
-   MOVEMENT PRESCRIPTIONS
-   ============================================================ */
-const PRESCRIPTIONS = {
-  1:  { squat:'2×8',  push:'2×6',  crunch:'2×10', burpee:'2×5',  pull:'2×6',  rope:'2×1 min · rest 1 min' },
-  2:  { squat:'3×10', push:'3×8',  crunch:'3×12', burpee:'3×6',  pull:'3×6',  rope:'2×1 min · rest 1 min' },
-  3:  { squat:'3×12', push:'3×10', crunch:'3×15', burpee:'3×8',  pull:'3×8',  rope:'2×2 min · rest 90s' },
-  4:  { squat:'3×15', push:'3×12', crunch:'3×15', burpee:'3×10', pull:'3×8',  rope:'2×2 min · rest 90s' },
-  5:  { squat:'4×12', push:'3×12', crunch:'3×20', burpee:'3×10', pull:'3×5',  rope:'3×2 min · rest 60s' },
-  6:  { squat:'4×15', push:'4×12', crunch:'4×20', burpee:'4×10', pull:'3×6',  rope:'3×2 min · rest 60s' },
-  7:  { squat:'4×15', push:'4×12', crunch:'4×20', burpee:'4×12', pull:'3×8',  rope:'3×3 min · rest 45s' },
-  8:  { squat:'4×20', push:'4×15', crunch:'4×25', burpee:'4×15', pull:'4×8',  rope:'3×3 min · rest 45s' },
+var PR={
+  1:{sq:"2 x 8",pu:"2 x 6",cr:"2 x 10",bu:"2 x 5",pl:"2 x 6",ro:"2 x 1 min, rest 1 min"},
+  2:{sq:"3 x 10",pu:"3 x 8",cr:"3 x 12",bu:"3 x 6",pl:"3 x 6",ro:"2 x 1 min, rest 1 min"},
+  3:{sq:"3 x 12",pu:"3 x 10",cr:"3 x 15",bu:"3 x 8",pl:"3 x 8",ro:"2 x 2 min, rest 90s"},
+  4:{sq:"3 x 15",pu:"3 x 12",cr:"3 x 15",bu:"3 x 10",pl:"3 x 8",ro:"2 x 2 min, rest 90s"},
+  5:{sq:"4 x 12",pu:"3 x 12",cr:"3 x 20",bu:"3 x 10",pl:"3 x 5",ro:"3 x 2 min, rest 60s"},
+  6:{sq:"4 x 15",pu:"4 x 12",cr:"4 x 20",bu:"4 x 10",pl:"3 x 6",ro:"3 x 2 min, rest 60s"},
+  7:{sq:"4 x 15",pu:"4 x 12",cr:"4 x 20",bu:"4 x 12",pl:"3 x 8",ro:"3 x 3 min, rest 45s"},
+  8:{sq:"4 x 20",pu:"4 x 15",cr:"4 x 25",bu:"4 x 15",pl:"4 x 8",ro:"3 x 3 min, rest 45s"},
 };
 
-/* ============================================================
-   MODIFICATION LADDERS
-   ============================================================ */
-const MODS = {
-  squat: [
-    { level:1, name:'Sit-to-Stand from Box', desc:'Stand up from a box or chair slowly, sit back down with control. Perfect for learning the pattern.' },
-    { level:2, name:'Box Squat (pause)', desc:'Sit down to box, pause 1 second, stand back up. No bouncing off the box.' },
-    { level:3, name:'Full Bodyweight Squat', desc:'Feet shoulder-width, toes slightly out. Sit between your knees, chest up. This is the real deal.' },
-    { level:4, name:'Squat with Pause at Bottom', desc:'Full squat + hold 2 seconds at the bottom. Builds stability and strength.' },
-    { level:5, name:'Single-Leg Squat Hold + Full Squat', desc:'5 reps single-leg hold each side, then full squats. Advanced balance and strength.' },
+var MODS={
+  sq:[
+    {n:"Sit-to-Stand from a Chair",d:"Stand up slowly from a chair, then sit back down with control. Learn the pattern!"},
+    {n:"Box Squat with Pause",d:"Sit down to a box, pause 1 second (no bouncing!), then stand back up. Getting stronger!"},
+    {n:"Full Bodyweight Squat",d:"Feet shoulder-width, toes out slightly. Sit hips down and back, chest up. This is the real one!"},
+    {n:"Squat with 2-Second Hold",d:"Full squat then hold 2 seconds at the bottom before standing. Builds serious strength!"},
+    {n:"Single-Leg Hold + Full Squats",d:"5 single-leg holds each side, then full squats. Elite balance and power!"},
   ],
-  push: [
-    { level:1, name:'Wall Push-Up', desc:'Hands on wall, body at angle. Start here — get the straight-body feeling.' },
-    { level:2, name:'Incline Push-Up (bench)', desc:'Hands on bench or box. Easier than floor, harder than wall. Keep your body like a plank.' },
-    { level:3, name:'Knee Push-Up', desc:'Knees on floor. Full range of motion — chest touches the ground each rep.' },
-    { level:4, name:'Full Push-Up', desc:'Body straight, hands shoulder-width. Chest to floor, full lockout at top.' },
-    { level:5, name:'Push-Up Variations', desc:'Alternate: wide grip (more chest), narrow/diamond (more tricep), or slow 3-count down.' },
+  pu:[
+    {n:"Wall Push-Up",d:"Hands on wall at angle. Learn to keep your whole body straight - most important part!"},
+    {n:"Incline Push-Up (on bench)",d:"Hands on a bench. Easier than floor, harder than wall. Keep that plank body!"},
+    {n:"Knee Push-Up",d:"Knees on floor. Full range - chest touches ground every rep. No shortcuts!"},
+    {n:"Full Push-Up",d:"Body totally straight, hands shoulder-width. Chest to floor, arms fully extended. The real deal!"},
+    {n:"Push-Up Variations",d:"Wide grip (more chest), narrow (more tricep), or 3-count slow on the way down. Mix it up!"},
   ],
-  crunch: [
-    { level:1, name:'Crunch (feet flat)', desc:'Feet flat on floor, knees bent. Lift shoulders only — low back stays down. No neck pulling.' },
-    { level:2, name:'Crunch (feet elevated)', desc:'Feet up on bench or box. Harder because you can\'t push off the floor.' },
-    { level:3, name:'Full Sit-Up', desc:'Hands crossed on chest. All the way up, all the way down. Control the whole movement.' },
-    { level:4, name:'Sit-Up with Pause', desc:'Full sit-up + hold at top for 1 second. Adds the burn.' },
-    { level:5, name:'Bicycle Crunch', desc:'Elbow to opposite knee, alternating. Works the obliques (side abs) too.' },
+  cr:[
+    {n:"Crunch (feet flat)",d:"Feet flat on floor, knees bent. Lift shoulders only - low back stays down. Feel your abs work!"},
+    {n:"Crunch (feet elevated)",d:"Feet up on a bench. No pushing off the floor - your abs do all the work now!"},
+    {n:"Full Sit-Up",d:"Hands crossed on chest. All the way up, all the way down. Control both directions!"},
+    {n:"Sit-Up with 1-Second Hold",d:"Full sit-up then hold at the top for 1 second. That hold is where the extra burn kicks in!"},
+    {n:"Bicycle Crunch",d:"Elbow to opposite knee, alternating. Works the side abs too - full package!"},
   ],
-  burpee: [
-    { level:1, name:'Step-Out Burpee', desc:'Step one foot back at a time — no jumping the feet out. Stand up at the end, no jump.' },
-    { level:2, name:'Burpee (no push-up, with jump)', desc:'Jump feet out and in, but skip the push-up. Jump at the top with hands overhead.' },
-    { level:3, name:'Full Burpee', desc:'Jump feet out, chest to floor, push up, jump feet in, jump up. This is the real one.' },
-    { level:4, name:'Full Burpee', desc:'Same as above — reps and sets climbing. You\'ve got this.' },
-    { level:5, name:'Full Burpee — Max Effort', desc:'All-out effort every set. 15 reps per set means you\'re a machine.' },
+  bu:[
+    {n:"Step-Out Burpee",d:"Step one foot back at a time instead of jumping. No jump at end. Build the pattern first!"},
+    {n:"Burpee with Jump (no push-up)",d:"Jump feet out and in, jump at top with hands overhead. Skip the push-up for now!"},
+    {n:"Full Burpee",d:"Jump out, chest to floor, push up, jump feet in, jump up with arms overhead. THE REAL DEAL!"},
+    {n:"Full Burpee - Building Reps",d:"Same full burpee, more sets and reps. Beast mode engaged!"},
+    {n:"Full Burpee - Max Effort",d:"15 reps per set at full speed. At this level you are a machine."},
   ],
-  pull: [
-    { level:1, name:'TRX Row (high angle — easy)', desc:'Handles high, body at slight angle. Pull chest to handles. This builds your pulling muscles safely.' },
-    { level:2, name:'TRX Row (lower angle — harder)', desc:'Lower the handles so your body is more horizontal. Way harder. Keep the plank body.' },
-    { level:3, name:'Jumping Pull-Up', desc:'Jump up to get your chin over the bar, then lower yourself slowly (3-count down). The slow lower is where the strength comes from.' },
-    { level:4, name:'Full Pull-Up (attempt)', desc:'Dead hang at the bottom. Pull all the way until chin is over bar. If you can\'t yet, do jumping pull-ups for that set.' },
-    { level:5, name:'Full Pull-Up', desc:'Strict dead-hang pull-ups. Multiple sets. If you\'re here, you\'re strong.' },
+  pl:[
+    {n:"TRX Row (easy angle)",d:"Handles up high, body at slight angle. Pull chest to handles. Builds pulling muscles safely!"},
+    {n:"TRX Row (harder angle)",d:"Lower the handles, more horizontal. Way harder! Keep body like a plank the whole time."},
+    {n:"Jumping Pull-Up",d:"Jump up to bar, then lower yourself slowly - count to 3 on the way down. That slow lower builds the strength!"},
+    {n:"Full Pull-Up (go for it!)",d:"Dead hang to chin over bar. If you cannot yet, do jumping pull-ups. You are so close!"},
+    {n:"Strict Dead-Hang Pull-Ups",d:"Multiple sets from a dead hang. If you are here, you are officially STRONG."},
   ],
 };
 
-/* ============================================================
-   TREADMILL PRESCRIPTIONS
-   ============================================================ */
-function getTreadmill(phaseId) {
-  if (phaseId <= 2) return {
-    walk: { incline:'6–7', speed:'3.3 mph', duration:'10 min' },
-    run:  { incline:'0', speed:'5.5 mph', sets:'1×5 min' },
-    note: 'Walk first to warm up, then one run block. Walk for 2 min to cool down at the end.',
-  };
-  if (phaseId <= 4) return {
-    walk: { incline:'7', speed:'3.3 mph', duration:'8 min' },
-    run:  { incline:'0', speed:'5.5 mph', sets:'2×5 min · 2 min walk rest' },
-    note: 'Walk warm-up, then two run blocks with a 2-minute walk between them. Getting stronger!',
-  };
-  if (phaseId <= 6) return {
-    walk: { incline:'7–8', speed:'3.3 mph', duration:'5 min' },
-    run:  { incline:'0', speed:'5.5–6.0 mph', sets:'3×5 min · 90s walk rest' },
-    note: 'Short walk warm-up, three run blocks. Try 6.0 mph if 5.5 feels too easy.',
-  };
-  return {
-    walk: { incline:'8', speed:'3.5 mph', duration:'5 min' },
-    run:  { incline:'0', speed:'5.5–6.0 mph', sets:'15–20 min continuous' },
-    note: 'Five-minute walk warm-up then run the whole thing without stopping. You\'ve built up to this!',
-  };
+var TREAD=[null,
+  {walk:{inc:"6-7",spd:"3.3 mph",dur:"10 min"},run:{inc:"0",spd:"5.5 mph",sets:"1 x 5 min"},note:"Walk to warm up your legs, then one run block. You got this!"},
+  {walk:{inc:"6-7",spd:"3.3 mph",dur:"10 min"},run:{inc:"0",spd:"5.5 mph",sets:"1 x 5 min"},note:"Walk first, then one run block. Keep that pace steady!"},
+  {walk:{inc:"7",spd:"3.3 mph",dur:"8 min"},run:{inc:"0",spd:"5.5 mph",sets:"2 x 5 min, 2 min walk rest"},note:"Short walk warm-up, then TWO run blocks with a walk break between them. Getting tougher!"},
+  {walk:{inc:"7",spd:"3.3 mph",dur:"8 min"},run:{inc:"0",spd:"5.5 mph",sets:"2 x 5 min, 2 min walk rest"},note:"Two run blocks. Feel how much stronger you are compared to Phase 1?"},
+  {walk:{inc:"7-8",spd:"3.3 mph",dur:"5 min"},run:{inc:"0",spd:"5.5-6.0 mph",sets:"3 x 5 min, 90s walk rest"},note:"THREE run blocks! Try 6.0 mph if 5.5 feels too easy. Push it!"},
+  {walk:{inc:"7-8",spd:"3.3 mph",dur:"5 min"},run:{inc:"0",spd:"5.5-6.0 mph",sets:"3 x 5 min, 90s walk rest"},note:"Three run blocks and you barely flinch. One year ago this was impossible!"},
+  {walk:{inc:"8",spd:"3.5 mph",dur:"5 min"},run:{inc:"0",spd:"5.5-6.0 mph",sets:"15-20 min CONTINUOUS"},note:"Walk warm-up then run the whole thing WITHOUT STOPPING. You built up to this!"},
+  {walk:{inc:"8",spd:"3.5 mph",dur:"5 min"},run:{inc:"0",spd:"5.5-6.0 mph",sets:"15-20 min CONTINUOUS"},note:"Two years of training. 15-20 minutes straight. Calvin-Tron is fully online!"},
+];
+
+function daysSince(d){return Math.floor((Date.now()-d.getTime())/86400000);}
+function currentWeek(){return Math.min(WEEKS,Math.max(1,Math.ceil((daysSince(START)+1)/7)));}
+function phaseFor(wk){return PHASES.find(function(p){return wk>=p.w[0]&&wk<=p.w[1];})||PHASES[0];}
+function wkStart(wk){var d=new Date(START);d.setDate(d.getDate()+(wk-1)*7);return d;}
+function dowN(d){return["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()];}
+function dowF(d){return["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()];}
+function fmt(d){return d.toLocaleDateString("en-US",{month:"short",day:"numeric"});}
+function dayType(dow){if(dow===1||dow===5)return"strength";if(dow===3)return"treadmill";return"rest";}
+
+var SK="calvin-tron-v1";
+function load(){try{return JSON.parse(localStorage.getItem(SK))||{};}catch(e){return{};}}
+function save(d){try{localStorage.setItem(SK,JSON.stringify(d));}catch(e){}}
+function getDone(wk,dow,key){return !!(load()["d-"+wk+"-"+dow+"-"+key]);}
+window.toggleDone=function(wk,dow,key){
+  var d=load(),k="d-"+wk+"-"+dow+"-"+key;d[k]=!d[k];save(d);
+  if(d[k])celebrate();renderView();
+};
+
+function celebrate(){
+  var cols=["#00f0ff","#ffe600","#ff3aac","#00ff88","#bf5fff","#ff8c00"];
+  for(var i=0;i<16;i++){
+    var el=document.createElement("div");el.className="cp";
+    el.style.left=(Math.random()*100)+"vw";
+    el.style.background=cols[i%cols.length];
+    el.style.borderRadius=Math.random()>.5?"50%":"2px";
+    el.style.animationDelay=(Math.random()*.4)+"s";
+    el.style.animationDuration=(.8+Math.random()*.6)+"s";
+    document.body.appendChild(el);
+    (function(e){setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},1600);})(el);
+  }
 }
 
-/* ============================================================
-   TIME + PHASE UTILITIES
-   ============================================================ */
-const MS_DAY = 86400000;
-function daysSince(d) { return Math.floor((Date.now() - d.getTime()) / MS_DAY); }
-function currentWeekNum() {
-  const d = daysSince(PROGRAM_START);
-  return Math.min(TOTAL_WEEKS, Math.max(1, Math.ceil((d + 1) / 7)));
-}
-function phaseForWeek(wk) {
-  return PHASES.find(p => wk >= p.weeks[0] && wk <= p.weeks[1]) || PHASES[0];
-}
-function weekStartDate(wk) {
-  const d = new Date(PROGRAM_START);
-  d.setDate(d.getDate() + (wk - 1) * 7);
-  return d;
-}
-function dowName(d) { return ['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getDay()]; }
-function dowFull(d) { return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]; }
-function fmtDate(d) { return d.toLocaleDateString('en-US', {month:'short', day:'numeric'}); }
+function openModal(html){document.getElementById("modalContent").innerHTML=html;document.getElementById("modal").classList.add("open");}
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===document.getElementById("modal"))closeModal();});
 
-/* ============================================================
-   SESSION TYPE
-   ============================================================ */
-function getDayType(dow) {
-  // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
-  if (dow === 1 || dow === 5) return 'strength'; // Mon, Fri
-  if (dow === 3) return 'treadmill';              // Wed
-  return 'rest';
+function buildMoveCard(ord,name,sets,note,mods,ml){
+  var am=mods[ml-1],ladder="";
+  for(var i=0;i<mods.length;i++){
+    var here=(i===ml-1);
+    ladder+='<div class="mod-step'+(here?" here":"")+'"><span class="mstepnum">'+(here?"&#9658;":(i+1)+".")+'</span><span class="msteplab">'+mods[i].n+'</span>'+(here?'<span class="here-badge">YOU ARE HERE</span>':'')+'</div>';
+  }
+  return '<div class="move-card">'
+    +'<div class="move-top"><div class="move-ord">'+ord+'</div><div class="move-name">'+name+'</div><div class="move-sets">'+sets+'</div></div>'
+    +'<div class="move-note">'+note+'</div>'
+    +'<div class="mod-box"><div class="mod-box-head">Your Modification Ladder</div>'+ladder+'</div>'
+    +'<div class="curr-desc">Right now: '+am.d+'</div>'
+    +'</div>';
 }
 
-/* ============================================================
-   STORAGE
-   ============================================================ */
-const SK = 'calvin-tron-v1';
-function load() { try { return JSON.parse(localStorage.getItem(SK)) || {}; } catch { return {}; } }
-function save(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch {} }
-function getDone(wk, dow, key) { return !!(load()[`done-${wk}-${dow}-${key}`]); }
-function toggleDone(wk, dow, key) {
-  const d = load(); const k = `done-${wk}-${dow}-${key}`;
-  d[k] = !d[k]; save(d);
+function strengthModal(pid){
+  var ph=PHASES[pid-1],pr=PR[pid];
+  var sqML=ph.pm[0],puML=ph.pm[1],crML=ph.pm[2],buML=ph.pm[3],plML=ph.pm[4];
+  var mHtml=
+    buildMoveCard("A","Squat",pr.sq,"Feet shoulder-width, toes out slightly. Sit hips down and back. Keep that chest up the whole time!",MODS.sq,sqML)+
+    buildMoveCard("B","Push-Up",pr.pu,"Body in a straight line the WHOLE time. Full range every rep - chest touches the ground!",MODS.pu,puML)+
+    buildMoveCard("C","Crunch / Sit-Up",pr.cr,"Slow and controlled. Do not pull your neck - let your abs do the work!",MODS.cr,crML)+
+    buildMoveCard("D","Burpee",pr.bu,"Rest as long as you need between sets. Quality over speed. You have got this!",MODS.bu,buML)+
+    buildMoveCard("E","Pull Movement",pr.pl,"Full range every rep. Dead hang at the bottom on pull-ups!",MODS.pl,plML);
+  var rope='<div class="move-card" style="border-color:rgba(255,230,0,.4)">'
+    +'<div class="move-top"><div class="move-ord" style="color:var(--yellow)">Rope</div><div class="move-name">Jump Rope Finisher</div><div class="move-sets" style="color:var(--yellow)">'+pr.ro+'</div></div>'
+    +'<div class="move-note">End-of-session finisher! Try to find your rhythm. It gets way easier the more you practice!</div>'
+    +'</div>';
+  openModal('<div class="modal-head"><div><div class="mh2">Strength Day!</div><div class="msub">Phase '+pid+': '+ph.name+' &bull; Mon &amp; Fri</div></div>'
+    +'<button class="btn-close" onclick="closeModal()">&#x2715;</button></div>'
+    +'<div class="info-box"><div class="ib-label">Mission Briefing</div>'
+    +'Start with 2 min jump rope to warm up. Then go A to B to C to D to E in order. Finish with your jump rope sets. Rest between sets whenever you need - just do not quit!</div>'
+    +mHtml+rope);
 }
 
-/* ============================================================
-   MODAL
-   ============================================================ */
-function openModal(html) {
-  document.getElementById('modalContent').innerHTML = html;
-  document.getElementById('modal').classList.add('open');
+function treadmillModal(pid){
+  var ph=PHASES[pid-1],t=TREAD[pid];
+  openModal('<div class="modal-head"><div><div class="mh2">Treadmill Day!</div><div class="msub">Phase '+pid+': '+ph.name+' &bull; Wednesday</div></div>'
+    +'<button class="btn-close" onclick="closeModal()">&#x2715;</button></div>'
+    +'<div class="info-box"><div class="ib-label">Today\'s Mission</div>'+t.note+'</div>'
+    +'<div class="tread-block walk"><div class="tread-label">Incline Walk - Warm Up</div>'
+    +'<div class="tread-row"><div class="tname">Duration</div><div class="tval">'+t.walk.dur+'</div></div>'
+    +'<div class="tread-row"><div class="tname">Incline</div><div class="tval">'+t.walk.inc+'</div></div>'
+    +'<div class="tread-row"><div class="tname">Speed</div><div class="tval">'+t.walk.spd+'</div></div></div>'
+    +'<div class="tread-block run"><div class="tread-label">Run Block - Lets Go!</div>'
+    +'<div class="tread-row"><div class="tname">Sets</div><div class="tval">'+t.run.sets+'</div></div>'
+    +'<div class="tread-row"><div class="tname">Incline</div><div class="tval">'+t.run.inc+'</div></div>'
+    +'<div class="tread-row"><div class="tname">Speed</div><div class="tval">'+t.run.spd+'</div></div></div>'
+    +'<div class="tread-block rope"><div class="tread-label">Jump Rope - Cool Down</div>'
+    +'<div class="tread-row"><div class="tname">After the run</div><div class="tval">2 min easy</div></div>'
+    +'<div class="move-note" style="margin-top:8px">Keep moving gently while you catch your breath. Great work today!</div></div>');
 }
-function closeModal() { document.getElementById('modal').classList.remove('open'); }
-document.getElementById('modal').addEventListener('click', e => {
-  if (e.target === document.getElementById('modal')) closeModal();
-});
 
-/* ============================================================
-   MOVEMENT MODAL
-   ============================================================ */
-function strengthModal(phase) {
-  const pr = PRESCRIPTIONS[phase.id];
-  const moves = [
-    { key:'squat',  ord:'A', name:'Squat',        sets:pr.squat,  mods:MODS.squat,  modLevel:phase.squatMod,  note:'Feet shoulder-width apart. Sit your hips back and down. Chest stays up.' },
-    { key:'push',   ord:'B', name:'Push-Up',       sets:pr.push,   mods:MODS.push,   modLevel:phase.pushMod,   note:'Body straight like a plank the whole time. Full range every rep.' },
-    { key:'crunch', ord:'C', name:'Crunch / Sit-Up',sets:pr.crunch,mods:MODS.crunch, modLevel:phase.crunchMod, note:'Slow and controlled. Don\'t yank your neck. Feel your abs do the work.' },
-    { key:'burpee', ord:'D', name:'Burpee',        sets:pr.burpee, mods:MODS.burpee, modLevel:phase.burpeeMod, note:'Rest as long as you need between sets. Quality over speed.' },
-    { key:'pull',   ord:'E', name:'Pull Movement', sets:pr.pull,   mods:MODS.pull,   modLevel:phase.pullMod,   note:'Full range every rep. Dead hang at the bottom on pull-ups.' },
+function ropeModal(pid){
+  var pr=PR[pid];
+  openModal('<div class="modal-head"><div><div class="mh2">Jump Rope!</div><div class="msub">Phase '+pid+' &bull; '+pr.ro+'</div></div>'
+    +'<button class="btn-close" onclick="closeModal()">&#x2715;</button></div>'
+    +'<div class="info-box"><div class="ib-label">Jump Rope Tips</div>'
+    +'Try to find your rhythm! Land on the balls of your feet, keep elbows close to your sides, and turn the rope with your wrists. Once it clicks, it feels amazing!</div>'
+    +'<div class="move-card"><div class="move-top"><div class="move-ord">Now</div><div class="move-name">Today\'s Prescription</div>'
+    +'<div class="move-sets" style="color:var(--yellow)">'+pr.ro+'</div></div>'
+    +'<div class="move-note">Do this as a FINISHER at the end of your workout. Rest between sets. You got this!</div></div>');
+}
+
+function showDayPreview(wk,offset){
+  var sd=wkStart(wk),d=new Date(sd);d.setDate(d.getDate()+offset);
+  var dow=d.getDay(),ph=phaseFor(wk),type=dayType(dow),t=TREAD[ph.id],body="";
+  if(type==="strength"){
+    var sk=reg(function(){strengthModal(ph.id);});
+    body='<div class="session strength" style="margin-bottom:10px"><div class="slabel">Strength + Jump Rope</div><div class="stitle">Strength Day!</div>'
+      +'<div class="smeta">Squat &bull; Push-Up &bull; Crunch &bull; Burpee &bull; Pull &bull; ~25 min</div>'
+      +'<button class="btn-view" onclick="go(\''+sk+'\')">VIEW SESSION</button></div>';
+  } else if(type==="treadmill"){
+    var tk=reg(function(){treadmillModal(ph.id);});
+    body='<div class="session treadmill" style="margin-bottom:10px"><div class="slabel">Treadmill</div><div class="stitle">Treadmill Day!</div>'
+      +'<div class="smeta">Walk '+t.walk.dur+' &bull; Run '+t.run.sets+'</div>'
+      +'<button class="btn-view" onclick="go(\''+tk+'\')">VIEW SESSION</button></div>';
+  } else {
+    body='<div class="session rest"><div class="slabel">Recovery</div><div class="stitle">Rest Day!</div><div class="smeta">Recharge those power cells!</div></div>';
+  }
+  openModal('<div class="modal-head"><div><div class="mh2">'+dowF(d).toUpperCase()+'</div>'
+    +'<div class="msub">'+fmt(d)+' &bull; Week '+wk+' &bull; Phase '+ph.id+': '+ph.name+'</div></div>'
+    +'<button class="btn-close" onclick="closeModal()">&#x2715;</button></div>'+body);
+}
+
+var view="today",viewWk=null;
+function renderView(){
+  _ai=0;var k;for(k in _acts){delete _acts[k];}
+  var el=document.getElementById("view");
+  if(view==="today")el.innerHTML=renderToday();
+  else if(view==="week")el.innerHTML=renderWeek();
+  else if(view==="plan")el.innerHTML=renderPlan();
+  else if(view==="goals")el.innerHTML=renderGoals();
+}
+
+function renderToday(){
+  var now=new Date(),dow=now.getDay(),wk=currentWeek(),ph=phaseFor(wk),type=dayType(dow);
+  var day=Math.min(DAYS,daysSince(START)+1),pct=Math.min(100,(daysSince(START)/DAYS)*100);
+  document.getElementById("powerFill").style.width=pct+"%";
+  document.getElementById("powerPct").textContent=pct.toFixed(1)+"%";
+  document.getElementById("levelBadge").textContent="Phase "+ph.id;
+  document.getElementById("wkBadge").textContent="Week "+wk+"/104";
+  document.getElementById("dayBadge").textContent="Day "+day+"/728";
+  document.getElementById("phaseName").textContent=ph.name;
+  var html='<div class="day-header"><div class="dow">'+dowF(now).toUpperCase()+'</div><div class="date">'+fmt(now)+' &bull; Week '+wk+' of 104</div></div>'
+    +'<div class="phase-pill"><span class="dot"></span>Phase '+ph.id+': '+ph.name+' &bull; '+ph.age+'</div>';
+  if(type==="strength"){
+    var isDone=getDone(wk,dow,"str"),ropeDone=getDone(wk,dow,"rope");
+    var sk=reg(function(){strengthModal(ph.id);}),rk=reg(function(){ropeModal(ph.id);});
+    html+='<div class="session strength'+(isDone?" done":"")+'"><div class="slabel">Strength + Jump Rope</div><div class="stitle">Strength Day!</div>'
+      +'<div class="smeta">Squat &bull; Push-Up &bull; Crunch &bull; Burpee &bull; Pull &bull; Jump Rope &bull; ~25 min</div>'
+      +'<button class="btn-view" onclick="go(\''+sk+'\')">LETS GO!</button>'
+      +'<div class="check-row"><input type="checkbox" '+(isDone?"checked":"")+" onchange=\"toggleDone("+wk+","+dow+",'str')\">"
+      +'<label>'+(isDone?"Mission Complete!":"Mark as done!")+'</label></div></div>';
+    html+='<div class="session jumprope'+(ropeDone?" done":"")+'"><div class="slabel">Jump Rope</div><div class="stitle">Jump Rope Finisher</div>'
+      +'<div class="smeta">'+PR[ph.id].ro+'</div>'
+      +'<button class="btn-view" onclick="go(\''+rk+'\')">SEE TIPS</button>'
+      +'<div class="check-row"><input type="checkbox" '+(ropeDone?"checked":"")+" onchange=\"toggleDone("+wk+","+dow+",'rope')\">"
+      +'<label>'+(ropeDone?"Done!":"Mark as done!")+'</label></div></div>';
+  }
+  if(type==="treadmill"){
+    var isDoneT=getDone(wk,dow,"tread"),t=TREAD[ph.id];
+    var tk=reg(function(){treadmillModal(ph.id);});
+    html+='<div class="session treadmill'+(isDoneT?" done":"")+'"><div class="slabel">Treadmill Wednesday</div><div class="stitle">Treadmill Day!</div>'
+      +'<div class="smeta">Walk '+t.walk.dur+' &bull; Run '+t.run.sets+' &bull; Jump Rope cool-down</div>'
+      +'<button class="btn-view" onclick="go(\''+tk+'\')">LETS GO!</button>'
+      +'<div class="check-row"><input type="checkbox" '+(isDoneT?"checked":"")+" onchange=\"toggleDone("+wk+","+dow+",'tread')\">"
+      +'<label>'+(isDoneT?"Mission Complete!":"Mark as done!")+'</label></div></div>';
+  }
+  if(type==="rest"){
+    html+='<div class="session rest"><div class="slabel">Recovery Day</div><div class="stitle">Rest Day!</div>'
+      +'<div class="smeta">Your body is recharging its power cells. Stretch if you want, or just chill. Next mission is coming!</div></div>';
+  }
+  html+='<div class="info-box" style="margin-top:6px"><div class="ib-label">Remember!</div>'
+    +'Showing up is the hardest part. The fact that you are here means you are already winning. Keep going, Calvin-Tron!</div>';
+  return html;
+}
+
+function renderWeek(){
+  var wk=viewWk||currentWeek();viewWk=wk;
+  var ph=phaseFor(wk),sd=wkStart(wk),today=new Date();
+  var DL={strength:{t:"Strength Day",s:"Squat - Push-Up - Crunch - Burpee - Pull - Rope"},
+    treadmill:{t:"Treadmill Day",s:"Incline Walk + Run + Jump Rope"},
+    rest:{t:"Rest Day",s:"Recharge the power cells!"}};
+  var html='<div class="week-nav">'
+    +'<button '+(wk<=1?"disabled":"")+" onclick=\"viewWk="+(wk-1)+";renderView()\">&#8592; Back</button>"
+    +'<div class="wlabel">Week '+wk+' &bull; Ph '+ph.id+'</div>'
+    +'<button '+(wk>=WEEKS?"disabled":"")+" onclick=\"viewWk="+(wk+1)+";renderView()\">Next &#8594;</button></div>"
+    +'<div class="phase-pill"><span class="dot"></span>'+ph.name+' &bull; '+ph.age+'</div>';
+  for(var i=0;i<7;i++){
+    var d=new Date(sd);d.setDate(d.getDate()+i);
+    var dow=d.getDay(),type=dayType(dow),isToday=d.toDateString()===today.toDateString();
+    var L=DL[type];
+    var pk=reg((function(ww,ii){return function(){showDayPreview(ww,ii);};})(wk,i));
+    html+='<div class="week-card'+(isToday?" today":"")+"\" onclick=\"go('"+pk+"')\">"
+      +'<div class="dbox"><div class="dname">'+dowN(d)+'</div><div class="dnum">'+d.getDate()+'</div></div>'
+      +'<div><div class="ctitle">'+L.t+'</div><div class="csub">'+L.s+'</div></div>'
+      +'<div class="chev">&#8250;</div></div>';
+  }
+  return html;
+}
+
+function renderPlan(){
+  var wk=currentWeek(),html="";
+  for(var pi=0;pi<PHASES.length;pi++){
+    var ph=PHASES[pi],isCurrent=wk>=ph.w[0]&&wk<=ph.w[1];
+    var pr=PR[ph.id],t=TREAD[ph.id];
+    var sqML=ph.pm[0],puML=ph.pm[1],crML=ph.pm[2],buML=ph.pm[3],plML=ph.pm[4];
+    var rows=[
+      {n:"Squat",v:pr.sq,m:MODS.sq[sqML-1].n},
+      {n:"Push-Up",v:pr.pu,m:MODS.pu[puML-1].n},
+      {n:"Crunch/Sit-Up",v:pr.cr,m:MODS.cr[crML-1].n},
+      {n:"Burpee",v:pr.bu,m:MODS.bu[buML-1].n},
+      {n:"Pull Movement",v:pr.pl,m:MODS.pl[plML-1].n},
+      {n:"Treadmill (Wed)",v:t.run.sets,m:"Walk "+t.walk.dur+" at incline "+t.walk.inc},
+      {n:"Jump Rope",v:pr.ro,m:"Mon and Fri"},
+    ];
+    var rowsHtml="";
+    for(var ri=0;ri<rows.length;ri++){
+      rowsHtml+='<div class="phase-row"><div class="pr-name">'+rows[ri].n+'</div><div class="pr-val">'+rows[ri].v+'</div></div>'
+        +'<div class="pr-mod">'+rows[ri].m+'</div>';
+    }
+    html+='<div class="phase-card'+(isCurrent?" current open":"")+'"><div class="phase-head" onclick="this.parentElement.classList.toggle(\'open\')">'
+      +'<div class="phase-num">'+ph.id+'</div>'
+      +'<div><div class="phase-name">'+ph.name+'</div><div class="phase-range">'+ph.dates+' &bull; '+ph.age+' &bull; Wks '+ph.w[0]+'-'+ph.w[1]+'</div></div>'
+      +'<div class="phase-chev">&#8250;</div></div>'
+      +'<div class="phase-body"><div class="phase-intro">'+ph.intro+'</div>'+rowsHtml+'</div></div>';
+  }
+  return html;
+}
+
+function renderGoals(){
+  var wk=currentWeek();
+  var ms=[
+    {icon:"RUN",  name:"First Run!",            desc:"Complete a 5-minute run without stopping",                  uw:1},
+    {icon:"PUSH", name:"First Full Push-Up",    desc:"One perfect push-up - chest to the floor, full extension",  uw:13},
+    {icon:"PULL", name:"First Jumping Pull-Up", desc:"Chin over the bar - jump-assisted totally counts!",         uw:27},
+    {icon:"BURP", name:"First Full Burpee",     desc:"Jump out, chest down, push up, jump up. THE REAL ONE!",     uw:27},
+    {icon:"YR1",  name:"Year 1 Complete!",      desc:"Phase 4 done. Athletic Foundation UNLOCKED.",               uw:52},
+    {icon:"HILL", name:"Level 8 Incline Walk",  desc:"Walking at incline 8 - pure beast mode",                   uw:53},
+    {icon:"STRK", name:"First Strict Pull-Up",  desc:"Dead hang all the way up, no jump. This is MASSIVE.",      uw:66},
+    {icon:"20M",  name:"20-Minute Run!",        desc:"Run for 20 straight minutes without stopping",              uw:79},
+    {icon:"BOT",  name:"CALVIN-TRON: ONLINE",   desc:"Phase 8 complete. 2 years. FULLY POWERED UP.",             uw:104},
   ];
-
-  const html = `
-    <div class="modal-head">
-      <div><h2>Strength Day 💪</h2><div class="sub">Phase ${phase.id}: ${phase.name} · Mon &amp; Fri</div></div>
-      <button class="close" onclick="closeModal()">✕</button>
-    </div>
-    <div class="info-box">
-      <strong>Warm-Up:</strong> 2 min easy jump rope before you start. Then go through each movement in order A → E. Finish with your jump rope sets.
-    </div>
-    ${moves.map(m => {
-      const activeMod = m.mods[m.modLevel - 1];
-      return `<div class="move-card">
-        <div class="move-row">
-          <div class="ord">${m.ord}</div>
-          <div class="name">${m.name}</div>
-          <div class="sets">${m.sets}</div>
-        </div>
-        <div class="note">${m.note}</div>
-        <div class="mod-ladder">
-          <div class="mod-label">⚡ Modification Ladder — You Are Here</div>
-          ${m.mods.map((mod, i) => `
-            <div class="mod-step${i === m.modLevel - 1 ? ' active-mod' : ''}">
-              <span class="step-num">${i === m.modLevel - 1 ? '▶' : `${i+1}.`}</span>
-              <span><strong>${mod.name}</strong>${i === m.modLevel - 1 ? ' ← YOU' : ''}</span>
-            </div>`).join('')}
-        </div>
-        <div class="note" style="margin-top:8px;color:var(--text);">${activeMod.desc}</div>
-      </div>`;
-    }).join('')}
-    <div class="move-card" style="border-color:rgba(255,214,10,0.3);">
-      <div class="move-row">
-        <div class="ord" style="color:var(--yellow);">🪢</div>
-        <div class="name">Jump Rope Finisher</div>
-        <div class="sets" style="color:var(--yellow);">${pr.rope}</div>
-      </div>
-      <div class="note">End of session finisher. Have fun with it — try to get into a rhythm.</div>
-    </div>
-  `;
-  openModal(html);
-}
-
-function treadmillModal(phase) {
-  const t = getTreadmill(phase.id);
-  const html = `
-    <div class="modal-head">
-      <div><h2>Treadmill Day 🏃</h2><div class="sub">Phase ${phase.id}: ${phase.name} · Wednesday</div></div>
-      <button class="close" onclick="closeModal()">✕</button>
-    </div>
-    <div class="info-box"><strong>Today's Mission:</strong> ${t.note}</div>
-    <div class="tread-block">
-      <div class="tread-label">🏔 Incline Walk — Warm-Up</div>
-      <div class="tread-row"><div class="tread-name">Duration</div><div class="tread-val">${t.walk.duration}</div></div>
-      <div class="tread-row"><div class="tread-name">Incline</div><div class="tread-val">${t.walk.incline}</div></div>
-      <div class="tread-row"><div class="tread-name">Speed</div><div class="tread-val">${t.walk.speed}</div></div>
-    </div>
-    <div class="tread-block">
-      <div class="tread-label">⚡ Run Block</div>
-      <div class="tread-row"><div class="tread-name">Sets</div><div class="tread-val">${t.run.sets}</div></div>
-      <div class="tread-row"><div class="tread-name">Incline</div><div class="tread-val">${t.run.incline}</div></div>
-      <div class="tread-row"><div class="tread-name">Speed</div><div class="tread-val">${t.run.speed}</div></div>
-    </div>
-    <div class="tread-block" style="background:rgba(255,214,10,0.05);border-color:rgba(255,214,10,0.2);">
-      <div class="tread-label" style="color:var(--yellow);">🪢 Jump Rope — Cool-Down</div>
-      <div class="tread-row"><div class="tread-name">After the run</div><div class="tread-val">2 min easy</div></div>
-      <div class="note" style="color:var(--text-muted);font-size:12px;margin-top:6px;">Nice and easy — just keep moving while your heart rate comes down.</div>
-    </div>
-  `;
-  openModal(html);
-}
-
-/* ============================================================
-   VIEW — TODAY
-   ============================================================ */
-function renderToday() {
-  const now = new Date();
-  const dow = now.getDay();
-  const weekNum = currentWeekNum();
-  const phase = phaseForWeek(weekNum);
-  const dayType = getDayType(dow);
-  const totalDay = Math.min(TOTAL_DAYS, daysSince(PROGRAM_START) + 1);
-  const pct = Math.min(100, (daysSince(PROGRAM_START) / TOTAL_DAYS) * 100);
-
-  document.getElementById('powerFill').style.width = pct + '%';
-  document.getElementById('powerLabel').textContent = `POWER LEVEL: ${pct.toFixed(1)}%`;
-  document.getElementById('levelBadge').textContent = `Phase ${phase.id}`;
-  document.getElementById('weekBadge').textContent = `Wk ${weekNum}/104`;
-  document.getElementById('dayBadge').textContent = `Day ${totalDay}/728`;
-  document.getElementById('phaseName').textContent = phase.name;
-
-  let html = `
-    <div class="day-header">
-      <div class="dow">${dowFull(now).toUpperCase()}</div>
-      <div class="date">${fmtDate(now)} · Week ${weekNum} of 104</div>
-    </div>
-    <div class="phase-pill"><span class="dot"></span> Phase ${phase.id}: ${phase.name} · ${phase.age}</div>
-  `;
-
-  if (dayType === 'strength') {
-    const isDone = getDone(weekNum, dow, 'strength');
-    html += `<div class="session strength${isDone ? ' done' : ''}">
-      <div class="label">💪 Strength + Jump Rope</div>
-      <div class="title">Strength Day</div>
-      <div class="meta">Squat · Push-Up · Crunch · Burpee · Pull · Jump Rope · ~25 min</div>
-      <button class="open" onclick="strengthModal(${JSON.stringify(phase).replace(/"/g,'&quot;')})">View Session →</button>
-      <div class="check">
-        <label><input type="checkbox" ${isDone?'checked':''} onchange="toggleDone(${weekNum},${dow},'strength');renderView()"> Mission Complete ✅</label>
-      </div>
-    </div>`;
-
-    const ropeDone = getDone(weekNum, dow, 'rope');
-    html += `<div class="session jumprope${ropeDone ? ' done' : ''}">
-      <div class="label">🪢 Jump Rope</div>
-      <div class="title">Jump Rope Finisher</div>
-      <div class="meta">${PRESCRIPTIONS[phase.id].rope}</div>
-      <div class="check">
-        <label><input type="checkbox" ${ropeDone?'checked':''} onchange="toggleDone(${weekNum},${dow},'rope');renderView()"> Done ✅</label>
-      </div>
-    </div>`;
-  }
-
-  if (dayType === 'treadmill') {
-    const isDone = getDone(weekNum, dow, 'treadmill');
-    const t = getTreadmill(phase.id);
-    html += `<div class="session treadmill${isDone ? ' done' : ''}">
-      <div class="label">🏃 Treadmill Wednesday</div>
-      <div class="title">Treadmill Day</div>
-      <div class="meta">Incline Walk ${t.walk.duration} + Run ${t.run.sets} + Jump Rope cool-down</div>
-      <button class="open" onclick="treadmillModal(${JSON.stringify(phase).replace(/"/g,'&quot;')})">View Session →</button>
-      <div class="check">
-        <label><input type="checkbox" ${isDone?'checked':''} onchange="toggleDone(${weekNum},${dow},'treadmill');renderView()"> Mission Complete ✅</label>
-      </div>
-    </div>`;
-  }
-
-  if (dayType === 'rest') {
-    html += `<div class="session rest">
-      <div class="label">⚡ Recovery Day</div>
-      <div class="title">Rest Day</div>
-      <div class="meta">Body is recharging. Stretch if you want. Get ready for the next mission.</div>
-    </div>`;
-  }
-
-  return html;
-}
-
-/* ============================================================
-   VIEW — WEEK
-   ============================================================ */
-let weekViewNum = null;
-function renderWeek() {
-  const wk = weekViewNum || currentWeekNum();
-  weekViewNum = wk;
-  const phase = phaseForWeek(wk);
-  const startDate = weekStartDate(wk);
-  const today = new Date();
-
-  let html = `
-    <div class="week-nav">
-      <button ${wk<=1?'disabled':''} onclick="weekViewNum=${wk-1};renderView()">← Back</button>
-      <div class="wlabel">Week ${wk} · Ph ${phase.id}</div>
-      <button ${wk>=TOTAL_WEEKS?'disabled':''} onclick="weekViewNum=${wk+1};renderView()">Next →</button>
-    </div>
-    <div class="phase-pill"><span class="dot"></span>${phase.name} · ${phase.age}</div>
-  `;
-
-  const dayLabels = {
-    strength: { title:'Strength Day', sub:'Squat · Push · Crunch · Burpee · Pull · Rope' },
-    treadmill:{ title:'Treadmill Day', sub:'Incline Walk + Run Blocks + Jump Rope' },
-    rest:     { title:'Rest Day',      sub:'Recovery — recharge the power cells' },
-  };
-
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(startDate);
-    d.setDate(d.getDate() + i);
-    const dow = d.getDay();
-    const type = getDayType(dow);
-    const isToday = d.toDateString() === today.toDateString();
-    const L = dayLabels[type];
-    html += `<div class="week-card${isToday?' today':''}">
-      <div class="dow-box">
-        <div class="dname">${dowName(d)}</div>
-        <div class="dnum">${d.getDate()}</div>
-      </div>
-      <div class="content">
-        <div class="ctitle">${L.title}</div>
-        <div class="csub">${L.sub}</div>
-      </div>
-    </div>`;
+  var html='<div class="goals-intro"><div class="ib-label">Mission Goals</div>'
+    +'These unlock as you level up through the 2-year program. Every single one is a REAL achievement. You got this, Calvin-Tron!</div>';
+  for(var i=0;i<ms.length;i++){
+    var m=ms[i],u=wk>=m.uw;
+    html+='<div class="milestone'+(u?" achieved":"")+'"><div class="micon">'+m.icon+'</div>'
+      +'<div><div class="mname">'+m.name+'</div><div class="mdesc">'+m.desc+'</div></div>'
+      +'<div class="mstatus '+(u?"unlocked":"locked")+'">'+(u?"DONE!":"Wk "+m.uw)+'</div></div>';
   }
   return html;
 }
 
-/* ============================================================
-   VIEW — PLAN
-   ============================================================ */
-function renderPlan() {
-  const weekNum = currentWeekNum();
-  let html = '';
-  PHASES.forEach(phase => {
-    const isCurrent = weekNum >= phase.weeks[0] && weekNum <= phase.weeks[1];
-    html += `<div class="phase-card${isCurrent?' current open':''}">
-      <div class="phase-card-head" onclick="this.parentElement.classList.toggle('open')">
-        <div class="pnum">${phase.id}</div>
-        <div class="pinfo">
-          <div class="pname">${phase.name}</div>
-          <div class="prange">${phase.dates} · ${phase.age} · Wks ${phase.weeks[0]}–${phase.weeks[1]}</div>
-        </div>
-        <div class="pchev">›</div>
-      </div>
-      <div class="phase-card-body">
-        <div class="phase-intro-box">${phase.intro}</div>
-        <div class="move-card">
-          <div class="move-row"><div class="ord" style="color:var(--blue);">A</div><div class="name">Squat</div><div class="sets">${PRESCRIPTIONS[phase.id].squat}</div></div>
-          <div class="note">Target: ${MODS.squat[phase.squatMod-1].name}</div>
-        </div>
-        <div class="move-card">
-          <div class="move-row"><div class="ord" style="color:var(--blue);">B</div><div class="name">Push-Up</div><div class="sets">${PRESCRIPTIONS[phase.id].push}</div></div>
-          <div class="note">Target: ${MODS.push[phase.pushMod-1].name}</div>
-        </div>
-        <div class="move-card">
-          <div class="move-row"><div class="ord" style="color:var(--blue);">C</div><div class="name">Crunch / Sit-Up</div><div class="sets">${PRESCRIPTIONS[phase.id].crunch}</div></div>
-          <div class="note">Target: ${MODS.crunch[phase.crunchMod-1].name}</div>
-        </div>
-        <div class="move-card">
-          <div class="move-row"><div class="ord" style="color:var(--blue);">D</div><div class="name">Burpee</div><div class="sets">${PRESCRIPTIONS[phase.id].burpee}</div></div>
-          <div class="note">Target: ${MODS.burpee[phase.burpeeMod-1].name}</div>
-        </div>
-        <div class="move-card">
-          <div class="move-row"><div class="ord" style="color:var(--blue);">E</div><div class="name">Pull Movement</div><div class="sets">${PRESCRIPTIONS[phase.id].pull}</div></div>
-          <div class="note">Target: ${MODS.pull[phase.pullMod-1].name}</div>
-        </div>
-        <div class="move-card" style="border-color:rgba(0,255,136,0.2);">
-          <div class="move-row"><div class="ord" style="color:var(--green);">T</div><div class="name">Treadmill (Wed)</div><div class="sets" style="color:var(--green);font-size:11px;">${getTreadmill(phase.id).run.sets}</div></div>
-          <div class="note">Walk ${getTreadmill(phase.id).walk.duration} incline ${getTreadmill(phase.id).walk.incline} · Run ${getTreadmill(phase.id).run.speed}</div>
-        </div>
-        <div class="move-card" style="border-color:rgba(255,214,10,0.2);">
-          <div class="move-row"><div class="ord" style="color:var(--yellow);">🪢</div><div class="name">Jump Rope</div><div class="sets" style="color:var(--yellow);font-size:11px;">${PRESCRIPTIONS[phase.id].rope}</div></div>
-        </div>
-      </div>
-    </div>`;
-  });
-  return html;
-}
-
-/* ============================================================
-   VIEW — GOALS
-   ============================================================ */
-function renderGoals() {
-  const weekNum = currentWeekNum();
-  const milestones = [
-    { icon:'🏃', name:'First Run Block', desc:'Complete a 5-min run on the treadmill without stopping', unlockWeek:1 },
-    { icon:'💪', name:'First Full Push-Up', desc:'One perfect full push-up, chest to floor', unlockWeek:13 },
-    { icon:'🦅', name:'First Jumping Pull-Up', desc:'Chin over the bar — jump-assisted counts!', unlockWeek:27 },
-    { icon:'🔥', name:'First Full Burpee', desc:'The real one — jump out, chest down, jump up', unlockWeek:27 },
-    { icon:'⚡', name:'Phase 4 Complete', desc:'Year 1 done. Athletic Foundation unlocked.', unlockWeek:52 },
-    { icon:'🏔', name:'Level 8 Incline Walk', desc:'Incline walk at 8 — beast mode', unlockWeek:53 },
-    { icon:'🦾', name:'First Strict Pull-Up', desc:'Dead hang to chin over bar — no jump. This is HUGE.', unlockWeek:66 },
-    { icon:'🏅', name:'20-Minute Continuous Run', desc:'Run for 20 straight minutes on the treadmill', unlockWeek:79 },
-    { icon:'🤖', name:'Calvin-Tron Fully Online', desc:'Phase 8 complete. 2 years. Peak GPP.', unlockWeek:104 },
-  ];
-
-  let html = `
-    <div class="info-box"><strong>Mission Goals</strong> · These unlock as Calvin-Tron levels up across the 2-year program. Each one is a real achievement.</div>
-  `;
-
-  milestones.forEach(m => {
-    const unlocked = weekNum >= m.unlockWeek;
-    html += `<div class="milestone">
-      <div class="icon">${m.icon}</div>
-      <div>
-        <div class="mname">${m.name}</div>
-        <div class="mdesc">${m.desc}</div>
-      </div>
-      <div class="mstatus ${unlocked?'unlocked':'locked'}">${unlocked ? 'UNLOCKED' : `Wk ${m.unlockWeek}`}</div>
-    </div>`;
-  });
-
-  return html;
-}
-
-/* ============================================================
-   RENDER DISPATCH
-   ============================================================ */
-let currentView = 'today';
-function renderView() {
-  const el = document.getElementById('view');
-  if (currentView === 'today') el.innerHTML = renderToday();
-  else if (currentView === 'week') el.innerHTML = renderWeek();
-  else if (currentView === 'plan') el.innerHTML = renderPlan();
-  else if (currentView === 'goals') el.innerHTML = renderGoals();
-}
-
-document.querySelectorAll('nav.tabs button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    currentView = btn.dataset.view;
-    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderView();
+document.querySelectorAll("nav.tabs button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    view=btn.dataset.view;
+    document.querySelectorAll("nav.tabs button").forEach(function(b){b.classList.remove("active");});
+    btn.classList.add("active");renderView();
   });
 });
-
 renderView();
 </script>
 </body>
