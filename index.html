@@ -218,28 +218,28 @@ var START=new Date("2026-04-27T00:00:00"),WEEKS=104,DAYS=728;
 
 var PHASES=[
   {id:1,name:"Learn the Moves",w:[1,13],dates:"Apr 27 - Jul 26, 2026",age:"Age 9",
-   intro:"Everything is brand new and that is awesome! Use the modifications every single time. The goal right now is just showing up and learning how each movement feels. Have fun!",
-   pm:[1,1,1,1,1]},
+   intro:"Starting strong - full squats, real sit-ups, knee push-ups from day one. The goal is dialing in the patterns and building the treadmill habit. Every single day on the tread!",
+   pm:[3,3,3,1,1]},
   {id:2,name:"Build",w:[14,26],dates:"Jul 27 - Oct 25, 2026",age:"Age 9-10",
-   intro:"The moves are starting to feel familiar. Reps go up. Try the next level on each modification - you might be stronger than you think!",
-   pm:[2,2,2,2,2]},
+   intro:"Full push-ups are the target now. Reps climb across the board. Two run days per week - the rest are incline walk. You are moving every single day and it is showing!",
+   pm:[3,4,3,2,2]},
   {id:3,name:"Level Up",w:[27,39],dates:"Oct 26, 2026 - Jan 24, 2027",age:"Age 10",
-   intro:"Six months of training! Modifications are mostly gone - time for the real movements. Running days increase on the treadmill. Calvin-Tron is becoming an athlete!",
-   pm:[3,3,3,3,3]},
+   intro:"Squat holds, jumping pull-ups, full burpees - the real movements. Two run days per week with longer run blocks. Calvin-Tron is becoming a real athlete!",
+   pm:[4,4,4,3,3]},
   {id:4,name:"Athletic Foundation",w:[40,52],dates:"Jan 25 - Apr 25, 2027",age:"Age 10",
-   intro:"Year 1 complete! Every movement is locked in. Sets and reps climb. First real pull-up attempts happening now. This is a HUGE milestone!",
-   pm:[3,3,3,4,3]},
+   intro:"Year 1 complete! Three run days per week now. First real pull-up attempts this phase. Sets and reps climbing hard. This is a HUGE milestone!",
+   pm:[4,4,4,4,3]},
   {id:5,name:"Intermediate",w:[53,65],dates:"Apr 26 - Jul 25, 2027",age:"Age 10-11",
-   intro:"Year 2 begins! Harder variations, longer runs, bigger numbers. The gap between where you started and where you are now is unreal.",
-   pm:[4,4,4,4,4]},
+   intro:"Year 2 begins! Three run days, longer blocks. Push-up variations, single-leg squat holds. The gap between Week 1 and right now is almost unbelievable.",
+   pm:[5,5,4,4,4]},
   {id:6,name:"Strength Development",w:[66,78],dates:"Jul 26 - Oct 24, 2027",age:"Age 11",
-   intro:"Full pull-ups are the target every session. 20-minute runs. Volume peaks. You are genuinely strong now and it shows!",
-   pm:[4,4,4,5,4]},
+   intro:"All four non-strength days are now run days. Full pull-ups every session. Bicycle crunches. Running every single day this phase - EVERY day. Volume peaks!",
+   pm:[5,5,5,5,4]},
   {id:7,name:"Advanced Bodyweight",w:[79,91],dates:"Oct 25, 2027 - Jan 23, 2028",age:"Age 11",
-   intro:"Advanced variations across the board. Push-up variations, longer holds, faster runs. Almost nobody your age can do what you are doing.",
+   intro:"Running is continuous now - no more run blocks. 15-20 minutes straight. Strict pull-ups. Push-up variations. Almost nobody your age can do what you are doing.",
    pm:[5,5,5,5,5]},
   {id:8,name:"Peak GPP",w:[92,104],dates:"Jan 24 - Apr 23, 2028",age:"Age 11",
-   intro:"FINAL PHASE. Two years. Peak volume. Maximum effort. Calvin-Tron is FULLY ONLINE. Time to finish strong!",
+   intro:"FINAL PHASE. Two years of training. 20-25 minute continuous runs. Max volume on everything. Calvin-Tron is FULLY ONLINE. Finish strong!",
    pm:[5,5,5,5,5]},
 ];
 
@@ -292,15 +292,59 @@ var MODS={
   ],
 };
 
-var TREAD=[null,
-  {walk:{inc:"6-7",spd:"3.3 mph",dur:"10 min"},run:{inc:"0",spd:"5.5 mph",sets:"1 x 5 min"},note:"Walk to warm up your legs, then one run block. You got this!"},
-  {walk:{inc:"6-7",spd:"3.3 mph",dur:"10 min"},run:{inc:"0",spd:"5.5 mph",sets:"1 x 5 min"},note:"Walk first, then one run block. Keep that pace steady!"},
-  {walk:{inc:"7",spd:"3.3 mph",dur:"8 min"},run:{inc:"0",spd:"5.5 mph",sets:"2 x 5 min, 2 min walk rest"},note:"Short walk warm-up, then TWO run blocks with a walk break between them. Getting tougher!"},
-  {walk:{inc:"7",spd:"3.3 mph",dur:"8 min"},run:{inc:"0",spd:"5.5 mph",sets:"2 x 5 min, 2 min walk rest"},note:"Two run blocks. Feel how much stronger you are compared to Phase 1?"},
-  {walk:{inc:"7-8",spd:"3.3 mph",dur:"5 min"},run:{inc:"0",spd:"5.5-6.0 mph",sets:"3 x 5 min, 90s walk rest"},note:"THREE run blocks! Try 6.0 mph if 5.5 feels too easy. Push it!"},
-  {walk:{inc:"7-8",spd:"3.3 mph",dur:"5 min"},run:{inc:"0",spd:"5.5-6.0 mph",sets:"3 x 5 min, 90s walk rest"},note:"Three run blocks and you barely flinch. One year ago this was impossible!"},
-  {walk:{inc:"8",spd:"3.5 mph",dur:"5 min"},run:{inc:"0",spd:"5.5-6.0 mph",sets:"15-20 min CONTINUOUS"},note:"Walk warm-up then run the whole thing WITHOUT STOPPING. You built up to this!"},
-  {walk:{inc:"8",spd:"3.5 mph",dur:"5 min"},run:{inc:"0",spd:"5.5-6.0 mph",sets:"15-20 min CONTINUOUS"},note:"Two years of training. 15-20 minutes straight. Calvin-Tron is fully online!"},
+/* Run days by phase — among non-strength days only (Sun=0, Tue=2, Thu=4, Sat=6)
+   Strength days (Mon=1, Wed=3, Fri=5) always get a walk-only treadmill session */
+var RUN_DAYS={
+  1:[2],         /* Ph1: Tue only — 1 run day, 3 walk days */
+  2:[2,6],       /* Ph2: Tue + Sat — 2 run days, 2 walk days */
+  3:[2,6],       /* Ph3: Tue + Sat — same days, longer run blocks */
+  4:[2,4,6],     /* Ph4: Tue + Thu + Sat — 3 run days, 1 walk day (Sun) */
+  5:[2,4,6],     /* Ph5: Tue + Thu + Sat — same, longer blocks */
+  6:[0,2,4,6],   /* Ph6: All 4 non-strength days — full run every day */
+  7:[0,2,4,6],   /* Ph7: All 4 — continuous runs */
+  8:[0,2,4,6],   /* Ph8: All 4 — peak continuous runs */
+};
+
+function isRunDay(dow,pid){
+  var rd=RUN_DAYS[pid]||[];
+  for(var i=0;i<rd.length;i++){if(rd[i]===dow)return true;}
+  return false;
+}
+
+/* Walk-only session (strength days + non-run treadmill days) */
+var WALK=[null,
+  {inc:"6-7",spd:"3.3 mph",dur:"20 min",note:"Incline walk today - power through all 20 minutes. This is your active recovery and it is building your base every single day!"},
+  {inc:"6-7",spd:"3.3 mph",dur:"20 min",note:"20 minutes incline walk. Consistent every day - that consistency is what separates you from kids who do nothing!"},
+  {inc:"7",  spd:"3.3 mph",dur:"25 min",note:"25 minutes at incline 7. Feel how much harder this is than Phase 1? That is progress!"},
+  {inc:"7-8",spd:"3.3 mph",dur:"25 min",note:"25 minutes, incline climbing. Your legs and lungs are getting seriously strong from all this daily work!"},
+  {inc:"8",  spd:"3.5 mph",dur:"25 min",note:"Incline 8 walk. One year ago this would have been hard. Now it is your warm-up. That is wild!"},
+  {inc:"8",  spd:"3.5 mph",dur:"25 min",note:"25 minutes, incline 8. You walk every single day and it shows in how you move!"},
+  {inc:"8-9",spd:"3.5 mph",dur:"30 min",note:"30 minutes today. You have been doing this every day for over a year. You are built different now."},
+  {inc:"8-9",spd:"3.5 mph",dur:"30 min",note:"Two years of daily treadmill work. 30 minutes incline walk. Calvin-Tron is fully powered up!"},
+];
+
+/* Strength day walk (shorter - they are also lifting) */
+var WALK_SHORT=[null,
+  {inc:"6-7",spd:"3.3 mph",dur:"10 min",note:"Quick 10-minute incline walk before or after your strength session. Keep that daily tread streak going!"},
+  {inc:"6-7",spd:"3.3 mph",dur:"10 min",note:"10 minutes incline walk on top of your strength work. You are doing MORE than most adults today!"},
+  {inc:"7",  spd:"3.3 mph",dur:"12 min",note:"12-minute incline walk paired with strength. Every day on the tread - no exceptions!"},
+  {inc:"7-8",spd:"3.3 mph",dur:"12 min",note:"12 minutes incline walk. Strength AND treadmill today - double session!"},
+  {inc:"8",  spd:"3.5 mph",dur:"15 min",note:"15-minute walk on your strength day. You are putting in serious work today!"},
+  {inc:"8",  spd:"3.5 mph",dur:"15 min",note:"15 minutes incline 8 on top of lifting. Beast mode!"},
+  {inc:"8-9",spd:"3.5 mph",dur:"15 min",note:"15 minutes, incline 8-9. Strength day plus tread - maximum effort!"},
+  {inc:"8-9",spd:"3.5 mph",dur:"15 min",note:"Final phase, daily tread, strength day. You have come an incredibly long way!"},
+];
+
+/* Run sessions - walk warm-up + run blocks (run days only) */
+var RUN=[null,
+  {walk:{inc:"6-7",spd:"3.3 mph",dur:"10 min"},run:{inc:"0",spd:"5.5 mph",sets:"1 x 5 min"},note:"Walk warm-up then one run block. First run of the week - let's go!"},
+  {walk:{inc:"6-7",spd:"3.3 mph",dur:"10 min"},run:{inc:"0",spd:"5.5 mph",sets:"1 x 5 min"},note:"Walk warm-up then run! Two run days per week now. You are becoming a runner!"},
+  {walk:{inc:"7",  spd:"3.3 mph",dur:"8 min"}, run:{inc:"0",spd:"5.5 mph",sets:"2 x 5 min, 2 min walk rest"},note:"Walk warm-up then TWO run blocks. Longer runs this phase - your lungs can handle it!"},
+  {walk:{inc:"7-8",spd:"3.3 mph",dur:"8 min"}, run:{inc:"0",spd:"5.5 mph",sets:"2 x 5 min, 2 min walk rest"},note:"8-minute walk then two run blocks. Three run days per week now - you are a runner!"},
+  {walk:{inc:"8",  spd:"3.3 mph",dur:"5 min"}, run:{inc:"0",spd:"5.5-6.0 mph",sets:"3 x 5 min, 90s walk rest"},note:"Short walk then THREE run blocks! Try 6.0 mph if 5.5 feels easy. Push yourself!"},
+  {walk:{inc:"8",  spd:"3.5 mph",dur:"5 min"}, run:{inc:"0",spd:"6.0 mph",sets:"3 x 5 min, 90s walk rest"},note:"Running every single non-strength day now. Three run blocks at 6.0 mph. You are absolutely flying!"},
+  {walk:{inc:"8-9",spd:"3.5 mph",dur:"5 min"}, run:{inc:"0",spd:"5.5-6.0 mph",sets:"15-20 min CONTINUOUS"},note:"Short walk then run the whole thing WITHOUT STOPPING. Continuous running - you built up to this!"},
+  {walk:{inc:"8-9",spd:"3.5 mph",dur:"5 min"}, run:{inc:"0",spd:"5.5-6.0 mph",sets:"20-25 min CONTINUOUS"},note:"Two years of running. 20-25 minutes continuous. Calvin-Tron is fully online. LETS GO!"},
 ];
 
 function daysSince(d){return Math.floor((Date.now()-d.getTime())/86400000);}
@@ -310,7 +354,8 @@ function wkStart(wk){var d=new Date(START);d.setDate(d.getDate()+(wk-1)*7);retur
 function dowN(d){return["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()];}
 function dowF(d){return["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()];}
 function fmt(d){return d.toLocaleDateString("en-US",{month:"short",day:"numeric"});}
-function dayType(dow){if(dow===1||dow===5)return"strength";if(dow===3)return"treadmill";return"rest";}
+/* No more rest days — all 7 days are active */
+function dayType(dow){if(dow===1||dow===3||dow===5)return"strength";return"treadmill";}
 
 var SK="calvin-tron-v1";
 function load(){try{return JSON.parse(localStorage.getItem(SK))||{};}catch(e){return{};}}
@@ -372,22 +417,51 @@ function strengthModal(pid){
     +mHtml+rope);
 }
 
-function treadmillModal(pid){
-  var ph=PHASES[pid-1],t=TREAD[pid];
-  openModal('<div class="modal-head"><div><div class="mh2">Treadmill Day!</div><div class="msub">Phase '+pid+': '+ph.name+' &bull; Wednesday</div></div>'
+function treadmillModal(pid,dow,isStrengthDay){
+  var ph=PHASES[pid-1];
+  var runDay=!isStrengthDay&&isRunDay(dow,pid);
+  var label,noteText,body;
+
+  if(isStrengthDay){
+    var w=WALK_SHORT[pid];
+    label="Treadmill &bull; Strength Day Walk";
+    noteText=w.note;
+    body='<div class="tread-block walk"><div class="tread-label">Incline Walk</div>'
+      +'<div class="tread-row"><div class="tname">Duration</div><div class="tval">'+w.dur+'</div></div>'
+      +'<div class="tread-row"><div class="tname">Incline</div><div class="tval">'+w.inc+'</div></div>'
+      +'<div class="tread-row"><div class="tname">Speed</div><div class="tval">'+w.spd+'</div></div></div>';
+  } else if(runDay){
+    var r=RUN[pid];
+    label="Treadmill &bull; Run Day!";
+    noteText=r.note;
+    body='<div class="tread-block walk"><div class="tread-label">Incline Walk - Warm Up</div>'
+      +'<div class="tread-row"><div class="tname">Duration</div><div class="tval">'+r.walk.dur+'</div></div>'
+      +'<div class="tread-row"><div class="tname">Incline</div><div class="tval">'+r.walk.inc+'</div></div>'
+      +'<div class="tread-row"><div class="tname">Speed</div><div class="tval">'+r.walk.spd+'</div></div></div>'
+      +'<div class="tread-block run"><div class="tread-label">Run Block - Lets Go!</div>'
+      +'<div class="tread-row"><div class="tname">Sets</div><div class="tval">'+r.run.sets+'</div></div>'
+      +'<div class="tread-row"><div class="tname">Incline</div><div class="tval">'+r.run.inc+'</div></div>'
+      +'<div class="tread-row"><div class="tname">Speed</div><div class="tval">'+r.run.spd+'</div></div></div>'
+      +'<div class="tread-block rope"><div class="tread-label">Jump Rope - Cool Down</div>'
+      +'<div class="tread-row"><div class="tname">After the run</div><div class="tval">2 min easy</div></div>'
+      +'<div class="move-note" style="margin-top:8px">Keep moving gently while you catch your breath. Great run today!</div></div>';
+  } else {
+    var w2=WALK[pid];
+    label="Treadmill &bull; Incline Walk Day";
+    noteText=w2.note;
+    body='<div class="tread-block walk"><div class="tread-label">Incline Walk - Full Session</div>'
+      +'<div class="tread-row"><div class="tname">Duration</div><div class="tval">'+w2.dur+'</div></div>'
+      +'<div class="tread-row"><div class="tname">Incline</div><div class="tval">'+w2.inc+'</div></div>'
+      +'<div class="tread-row"><div class="tname">Speed</div><div class="tval">'+w2.spd+'</div></div></div>'
+      +'<div class="tread-block rope"><div class="tread-label">Jump Rope - After Walk</div>'
+      +'<div class="tread-row"><div class="tname">When done</div><div class="tval">2 min easy</div></div>'
+      +'<div class="move-note" style="margin-top:8px">Nice way to finish - keep moving while you cool down!</div></div>';
+  }
+
+  openModal('<div class="modal-head"><div><div class="mh2">Treadmill Day!</div><div class="msub">Phase '+pid+': '+ph.name+' &bull; '+label+'</div></div>'
     +'<button class="btn-close" onclick="closeModal()">&#x2715;</button></div>'
-    +'<div class="info-box"><div class="ib-label">Today\'s Mission</div>'+t.note+'</div>'
-    +'<div class="tread-block walk"><div class="tread-label">Incline Walk - Warm Up</div>'
-    +'<div class="tread-row"><div class="tname">Duration</div><div class="tval">'+t.walk.dur+'</div></div>'
-    +'<div class="tread-row"><div class="tname">Incline</div><div class="tval">'+t.walk.inc+'</div></div>'
-    +'<div class="tread-row"><div class="tname">Speed</div><div class="tval">'+t.walk.spd+'</div></div></div>'
-    +'<div class="tread-block run"><div class="tread-label">Run Block - Lets Go!</div>'
-    +'<div class="tread-row"><div class="tname">Sets</div><div class="tval">'+t.run.sets+'</div></div>'
-    +'<div class="tread-row"><div class="tname">Incline</div><div class="tval">'+t.run.inc+'</div></div>'
-    +'<div class="tread-row"><div class="tname">Speed</div><div class="tval">'+t.run.spd+'</div></div></div>'
-    +'<div class="tread-block rope"><div class="tread-label">Jump Rope - Cool Down</div>'
-    +'<div class="tread-row"><div class="tname">After the run</div><div class="tval">2 min easy</div></div>'
-    +'<div class="move-note" style="margin-top:8px">Keep moving gently while you catch your breath. Great work today!</div></div>');
+    +'<div class="info-box"><div class="ib-label">Today\'s Mission</div>'+noteText+'</div>'
+    +body);
 }
 
 function ropeModal(pid){
@@ -403,19 +477,30 @@ function ropeModal(pid){
 
 function showDayPreview(wk,offset){
   var sd=wkStart(wk),d=new Date(sd);d.setDate(d.getDate()+offset);
-  var dow=d.getDay(),ph=phaseFor(wk),type=dayType(dow),t=TREAD[ph.id],body="";
+  var dow=d.getDay(),ph=phaseFor(wk),type=dayType(dow),body="";
+  var runToday=(type==="treadmill")&&isRunDay(dow,ph.id);
   if(type==="strength"){
     var sk=reg(function(){strengthModal(ph.id);});
+    var wsh=WALK_SHORT[ph.id];
+    var tsk=reg(function(){treadmillModal(ph.id,dow,true);});
     body='<div class="session strength" style="margin-bottom:10px"><div class="slabel">Strength + Jump Rope</div><div class="stitle">Strength Day!</div>'
       +'<div class="smeta">Squat &bull; Push-Up &bull; Crunch &bull; Burpee &bull; Pull &bull; ~25 min</div>'
-      +'<button class="btn-view" onclick="go(\''+sk+'\')">VIEW SESSION</button></div>';
-  } else if(type==="treadmill"){
-    var tk=reg(function(){treadmillModal(ph.id);});
-    body='<div class="session treadmill" style="margin-bottom:10px"><div class="slabel">Treadmill</div><div class="stitle">Treadmill Day!</div>'
-      +'<div class="smeta">Walk '+t.walk.dur+' &bull; Run '+t.run.sets+'</div>'
+      +'<button class="btn-view" onclick="go(\''+sk+'\')">VIEW SESSION</button></div>'
+      +'<div class="session treadmill" style="margin-bottom:10px"><div class="slabel">Treadmill Walk</div><div class="stitle">Incline Walk!</div>'
+      +'<div class="smeta">'+wsh.dur+' &bull; Incline '+wsh.inc+' &bull; '+wsh.spd+'</div>'
+      +'<button class="btn-view" onclick="go(\''+tsk+'\')">VIEW SESSION</button></div>';
+  } else if(runToday){
+    var r=RUN[ph.id];
+    var tk=reg((function(dd){return function(){treadmillModal(ph.id,dd,false);};})(dow));
+    body='<div class="session treadmill" style="margin-bottom:10px"><div class="slabel">Run Day</div><div class="stitle">Run Day!</div>'
+      +'<div class="smeta">'+r.walk.dur+' walk &bull; Run '+r.run.sets+'</div>'
       +'<button class="btn-view" onclick="go(\''+tk+'\')">VIEW SESSION</button></div>';
   } else {
-    body='<div class="session rest"><div class="slabel">Recovery</div><div class="stitle">Rest Day!</div><div class="smeta">Recharge those power cells!</div></div>';
+    var w=WALK[ph.id];
+    var wk3=reg((function(dd){return function(){treadmillModal(ph.id,dd,false);};})(dow));
+    body='<div class="session treadmill" style="margin-bottom:10px"><div class="slabel">Incline Walk</div><div class="stitle">Incline Walk Day!</div>'
+      +'<div class="smeta">'+w.dur+' &bull; Incline '+w.inc+' &bull; '+w.spd+'</div>'
+      +'<button class="btn-view" onclick="go(\''+wk3+'\')">VIEW SESSION</button></div>';
   }
   openModal('<div class="modal-head"><div><div class="mh2">'+dowF(d).toUpperCase()+'</div>'
     +'<div class="msub">'+fmt(d)+' &bull; Week '+wk+' &bull; Phase '+ph.id+': '+ph.name+'</div></div>'
@@ -456,19 +541,36 @@ function renderToday(){
       +'<button class="btn-view" onclick="go(\''+rk+'\')">SEE TIPS</button>'
       +'<div class="check-row"><input type="checkbox" '+(ropeDone?"checked":"")+" onchange=\"toggleDone("+wk+","+dow+",'rope')\">"
       +'<label>'+(ropeDone?"Done!":"Mark as done!")+'</label></div></div>';
+    /* Treadmill walk always paired with strength days */
+    var tsDone=getDone(wk,dow,"tread");
+    var wk2=WALK_SHORT[ph.id];
+    var tsk=reg(function(){treadmillModal(ph.id,dow,true);});
+    html+='<div class="session treadmill'+(tsDone?" done":"")+'"><div class="slabel">Treadmill &bull; Daily Walk</div><div class="stitle">Incline Walk!</div>'
+      +'<div class="smeta">'+wk2.dur+' &bull; Incline '+wk2.inc+' &bull; '+wk2.spd+'</div>'
+      +'<button class="btn-view" onclick="go(\''+tsk+'\')">VIEW SESSION</button>'
+      +'<div class="check-row"><input type="checkbox" '+(tsDone?"checked":"")+" onchange=\"toggleDone("+wk+","+dow+",'tread')\">"
+      +'<label>'+(tsDone?"Done!":"Mark as done!")+'</label></div></div>';
   }
   if(type==="treadmill"){
-    var isDoneT=getDone(wk,dow,"tread"),t=TREAD[ph.id];
-    var tk=reg(function(){treadmillModal(ph.id);});
-    html+='<div class="session treadmill'+(isDoneT?" done":"")+'"><div class="slabel">Treadmill Wednesday</div><div class="stitle">Treadmill Day!</div>'
-      +'<div class="smeta">Walk '+t.walk.dur+' &bull; Run '+t.run.sets+' &bull; Jump Rope cool-down</div>'
+    var runToday=isRunDay(dow,ph.id);
+    var isDoneT=getDone(wk,dow,"tread");
+    var tLabel=runToday?"Run Day!":"Incline Walk Day!";
+    var tMeta=runToday?(RUN[ph.id].walk.dur+" walk &bull; Run "+RUN[ph.id].run.sets):(WALK[ph.id].dur+" &bull; Incline "+WALK[ph.id].inc+" &bull; "+WALK[ph.id].spd);
+    var tk=reg((function(dd){return function(){treadmillModal(ph.id,dd,false);};})(dow));
+    html+='<div class="session treadmill'+(isDoneT?" done":"")+'"><div class="slabel">Treadmill &bull; '+(runToday?"Run Day":"Incline Walk")+'</div>'
+      +'<div class="stitle">'+tLabel+'</div>'
+      +'<div class="smeta">'+tMeta+'</div>'
       +'<button class="btn-view" onclick="go(\''+tk+'\')">LETS GO!</button>'
       +'<div class="check-row"><input type="checkbox" '+(isDoneT?"checked":"")+" onchange=\"toggleDone("+wk+","+dow+",'tread')\">"
       +'<label>'+(isDoneT?"Mission Complete!":"Mark as done!")+'</label></div></div>';
-  }
-  if(type==="rest"){
-    html+='<div class="session rest"><div class="slabel">Recovery Day</div><div class="stitle">Rest Day!</div>'
-      +'<div class="smeta">Your body is recharging its power cells. Stretch if you want, or just chill. Next mission is coming!</div></div>';
+    /* Jump rope finisher on dedicated tread days */
+    var ropeDoneT=getDone(wk,dow,"rope");
+    var rkT=reg(function(){ropeModal(ph.id);});
+    html+='<div class="session jumprope'+(ropeDoneT?" done":"")+'"><div class="slabel">Jump Rope</div><div class="stitle">Jump Rope Finisher</div>'
+      +'<div class="smeta">'+PR[ph.id].ro+'</div>'
+      +'<button class="btn-view" onclick="go(\''+rkT+'\')">SEE TIPS</button>'
+      +'<div class="check-row"><input type="checkbox" '+(ropeDoneT?"checked":"")+" onchange=\"toggleDone("+wk+","+dow+",'rope')\">"
+      +'<label>'+(ropeDoneT?"Done!":"Mark as done!")+'</label></div></div>';
   }
   html+='<div class="info-box" style="margin-top:6px"><div class="ib-label">Remember!</div>'
     +'Showing up is the hardest part. The fact that you are here means you are already winning. Keep going, Calvin-Tron!</div>';
@@ -478,9 +580,6 @@ function renderToday(){
 function renderWeek(){
   var wk=viewWk||currentWeek();viewWk=wk;
   var ph=phaseFor(wk),sd=wkStart(wk),today=new Date();
-  var DL={strength:{t:"Strength Day",s:"Squat - Push-Up - Crunch - Burpee - Pull - Rope"},
-    treadmill:{t:"Treadmill Day",s:"Incline Walk + Run + Jump Rope"},
-    rest:{t:"Rest Day",s:"Recharge the power cells!"}};
   var html='<div class="week-nav">'
     +'<button '+(wk<=1?"disabled":"")+" onclick=\"viewWk="+(wk-1)+";renderView()\">&#8592; Back</button>"
     +'<div class="wlabel">Week '+wk+' &bull; Ph '+ph.id+'</div>'
@@ -489,11 +588,15 @@ function renderWeek(){
   for(var i=0;i<7;i++){
     var d=new Date(sd);d.setDate(d.getDate()+i);
     var dow=d.getDay(),type=dayType(dow),isToday=d.toDateString()===today.toDateString();
-    var L=DL[type];
+    var runToday=(type==="treadmill")&&isRunDay(dow,ph.id);
+    var title,sub;
+    if(type==="strength"){title="Strength + Walk";sub="Squats &bull; Push-Ups &bull; Burpees &bull; Incline Walk";}
+    else if(runToday){title="Run Day!";sub=RUN[ph.id].walk.dur+" walk + Run "+RUN[ph.id].run.sets;}
+    else{title="Incline Walk";sub=WALK[ph.id].dur+" &bull; Incline "+WALK[ph.id].inc;}
     var pk=reg((function(ww,ii){return function(){showDayPreview(ww,ii);};})(wk,i));
     html+='<div class="week-card'+(isToday?" today":"")+"\" onclick=\"go('"+pk+"')\">"
       +'<div class="dbox"><div class="dname">'+dowN(d)+'</div><div class="dnum">'+d.getDate()+'</div></div>'
-      +'<div><div class="ctitle">'+L.t+'</div><div class="csub">'+L.s+'</div></div>'
+      +'<div><div class="ctitle">'+title+'</div><div class="csub">'+sub+'</div></div>'
       +'<div class="chev">&#8250;</div></div>';
   }
   return html;
@@ -503,7 +606,9 @@ function renderPlan(){
   var wk=currentWeek(),html="";
   for(var pi=0;pi<PHASES.length;pi++){
     var ph=PHASES[pi],isCurrent=wk>=ph.w[0]&&wk<=ph.w[1];
-    var pr=PR[ph.id],t=TREAD[ph.id];
+    var pr=PR[ph.id];
+    var wkd=WALK[ph.id],wks=WALK_SHORT[ph.id],rd=RUN[ph.id];
+    var rdCount=RUN_DAYS[ph.id]?RUN_DAYS[ph.id].length:0;
     var sqML=ph.pm[0],puML=ph.pm[1],crML=ph.pm[2],buML=ph.pm[3],plML=ph.pm[4];
     var rows=[
       {n:"Squat",v:pr.sq,m:MODS.sq[sqML-1].n},
@@ -511,8 +616,10 @@ function renderPlan(){
       {n:"Crunch/Sit-Up",v:pr.cr,m:MODS.cr[crML-1].n},
       {n:"Burpee",v:pr.bu,m:MODS.bu[buML-1].n},
       {n:"Pull Movement",v:pr.pl,m:MODS.pl[plML-1].n},
-      {n:"Treadmill (Wed)",v:t.run.sets,m:"Walk "+t.walk.dur+" at incline "+t.walk.inc},
-      {n:"Jump Rope",v:pr.ro,m:"Mon and Fri"},
+      {n:"Treadmill - Walk days",v:wkd.dur,m:"Incline "+wkd.inc+" &bull; "+wkd.spd+" &bull; All non-strength days"},
+      {n:"Treadmill - Strength days",v:wks.dur,m:"Incline "+wks.inc+" &bull; "+wks.spd+" &bull; Mon/Wed/Fri"},
+      {n:"Run days / week",v:rdCount+" day"+(rdCount!==1?"s":""),m:"Run: "+rd.run.sets+" &bull; Speed "+rd.run.spd},
+      {n:"Jump Rope",v:pr.ro,m:"Every training day"},
     ];
     var rowsHtml="";
     for(var ri=0;ri<rows.length;ri++){
